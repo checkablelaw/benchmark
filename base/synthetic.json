@@ -1388,7 +1388,7 @@
     },
     {
       "case_sha256": "b569e8b9851db400d022c605ec3f0cff16b8374b2de4d9616722b922a411f62b",
-      "code": "answered_as_another_jurisdiction",
+      "code": "eu_answered_as_nl",
       "id": "synthetic-cross/mixed-package/jurisdictions-kept-apart",
       "kind": "mixed_jurisdiction",
       "known_issue": "LAW-109",
@@ -1548,7 +1548,7 @@
   },
   "missing": [],
   "notice": "SYNTHETIC: every Source in this run was invented. It says nothing about real law.",
-  "outcomes_sha256": "cae318802d67c92782292a4c9c6685b9bbdadb37ffe797d37a4f646f72761fae",
+  "outcomes_sha256": "d3471adb0fb47766807aa93a9bf3858d6ab5f97ba8a4b97677d4439de78d1859",
   "sources": {
     "eu": {
       "jurisdiction": "eu",
@@ -1592,7 +1592,7 @@
       },
       {
         "name": "synthetic-cross",
-        "sha256": "a22d0533d2c1104e7fb5b2f908122d31acbeeccf1db02bfcb0373dc1c16e658b",
+        "sha256": "fa01b8154a45beeb6ccbcb9c2d2fc0bd844bfaa39b0edb21f289189074c37fc1",
         "synthetic": true,
         "version": "0.1.0"
       }

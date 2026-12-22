@@ -40,7 +40,7 @@ fn the_recorded_engine_gives_each_case_its_outcome() {
     assert!(run.missing.is_empty(), "{:?}", run.missing);
     assert_eq!(run.conclusion(), "known_failures");
     for (case, issue, code) in [
-        ("mixed-package", "LAW-109", "answered_as_another_jurisdiction"),
+        ("mixed-package", "LAW-109", "eu_answered_as_nl"),
         ("mixed-store", "LAW-112", "source_lost_from_store"),
     ] {
         let mixed = row(&run, &format!("synthetic-cross/{case}/jurisdictions-kept-apart"));
@@ -614,6 +614,40 @@ fn a_mislabel_on_another_passage_is_not_the_known_one() {
         }
     });
     assert_mixed_package_fails(&run, "another_answer");
+}
+
+/// LAW-109 is EU law answered as Dutch. Dutch law answered as EU law is another fault.
+#[test]
+fn the_known_mislabel_covers_one_direction() {
+    let run = run_mixed_package(|call, own| {
+        let request = call.request.unwrap();
+        if own || request.text("work") != Some("BWBR9999701") {
+            return right_answer(call, own);
+        }
+        let mut dutch = request.clone();
+        set(&mut dutch, &["jurisdiction"], text("nl"));
+        let Reply::Answered(mut answer) = right_answer(
+            &Call {
+                request: Some(&dutch),
+                ..*call
+            },
+            true,
+        ) else {
+            unreachable!()
+        };
+        assert_eq!(
+            answer.at(&["provision", "path"]),
+            Some(&text("/Boek9/Artikel119a")),
+            "the whole article"
+        );
+        set(&mut answer, &["jurisdiction"], text("eu"));
+        Reply::Answered(answer)
+    });
+    assert_mixed_package_fails(&run, "nl_answered_as_eu");
+    assert_eq!(
+        row(&run, MIXED_PACKAGE).observed.as_deref(),
+        Some("BWBR9999701 found as eu")
+    );
 }
 
 /// The known mislabel doesn't cover a crash in the same case.

@@ -851,13 +851,12 @@ impl Session<'_> {
                 }
                 let mut passage = ANSWER.iter().filter(|(check, _)| *check != "jurisdiction-and-language");
                 let is_passage = passage.all(|(check, _)| holds(check));
-                let verdict = misanswered(held, &all, &question.ask.work, &answer, is_passage);
-                // A known issue can name this code, and it mustn't cover the broken lookup too.
-                if broken && verdict.code == ANOTHER_JURISDICTION {
+                // A known issue can name what is wrong here, and it mustn't cover the broken lookup too.
+                if broken {
                     answered = true;
                     continue;
                 }
-                return Ok(verdict);
+                return Ok(misanswered(key, held, &all, &question.ask.work, &answer, is_passage));
             }
             if is_own && into_store {
                 return Ok(match outcome {
@@ -916,11 +915,10 @@ fn answered(reply: Reply) -> Result<Value, Verdict> {
     }
 }
 
-const ANOTHER_JURISDICTION: &str = "answered_as_another_jurisdiction";
-
-/// What is wrong with an answer from a mixed package or store. Only the right passage under a
-/// readable label of another Source's jurisdiction is `ANOTHER_JURISDICTION`.
-fn misanswered(own: &Held, all: &[&Held], work: &str, answer: &Value, is_passage: bool) -> Verdict {
+/// What is wrong with an answer from a mixed package or store. The right passage under a readable
+/// label of another Source's jurisdiction gets a code that names both, so a known issue covers one
+/// direction only.
+fn misanswered(key: &str, own: &Held, all: &[&Held], work: &str, answer: &Value, is_passage: bool) -> Verdict {
     let label = |key: &str| answer.text(key).unwrap_or("none");
     let (jurisdiction, language) = (label("jurisdiction"), label("language"));
     let is_language = (2..=3).contains(&language.len()) && language.bytes().all(|b| b.is_ascii_lowercase());
@@ -932,7 +930,8 @@ fn misanswered(own: &Held, all: &[&Held], work: &str, answer: &Value, is_passage
     } else if language != own.text("language") && !named.any(|h| h.text("language") == language) {
         "another_language"
     } else if jurisdiction != own.text("jurisdiction") {
-        return Verdict::failed(ANOTHER_JURISDICTION).seen(format!("{work} found as {jurisdiction}"));
+        let code = format!("{key}_answered_as_{jurisdiction}");
+        return Verdict::failed(&code).seen(format!("{work} found as {jurisdiction}"));
     } else if language != own.text("language") {
         "another_language"
     } else {
