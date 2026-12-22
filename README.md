@@ -1,4 +1,6 @@
-# Checkable Law benchmark
+<img src="https://raw.githubusercontent.com/checkablelaw/.github/e70cbd4dea1f3f38932dad17d643ca2498431b76/art/benchmark/header.webp" width="840" alt="Checkable Law Benchmark">
+
+# Checkable Law Benchmark
 
 One offline runner that asks an implementation of the [Source contract](docs/pack.md) for dated law, and checks each answer against references and hashes. It says what held. It gives no legal verdict and no Verified status.
 

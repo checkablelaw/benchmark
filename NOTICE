@@ -22,4 +22,9 @@ https://creativecommons.org/licenses/by/4.0/
 Source: https://github.com/checkablelaw/vlrs/blob/8bdc2ca67395da5d8671ddfe921a873255e303de/annexes/nl.md
 (sections 2 and 10)
 
+The header image in README.md is a mark of Checkable Law. It isn't in this
+repository and isn't under the Apache License 2.0. It's hosted in
+checkablelaw/.github at commit e70cbd4dea1f3f38932dad17d643ca2498431b76,
+with its own art/benchmark/NOTICE.md.
+
 This software gives no legal advice and no legal verdict.
