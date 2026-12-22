@@ -220,6 +220,18 @@ fn a_check_lost_because_its_package_is_absent_counts_once() {
 }
 
 #[test]
+fn a_source_whose_package_is_absent_loses_every_check_it_had() {
+    let badge = failing_badge(
+        &[&RUN[..], &["--source", "nl", "--package", "nl=/nonexistent"]].concat(),
+        &out("absent-source"),
+    );
+    assert_eq!(badge.text("conclusion"), Some("worse_than_base"));
+    let nl = in_base(|id| id.starts_with("synthetic-nl/"));
+    assert_eq!(number(&badge, &["counts", "missing"]), nl);
+    assert_eq!(number(&badge, &["counts", "total"]), nl);
+}
+
+#[test]
 fn a_base_that_does_not_hold_outranks_known_failures_without_a_lost_check() {
     let dir = out("redefined");
     fs::create_dir_all(&dir).unwrap();

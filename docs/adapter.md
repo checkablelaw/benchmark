@@ -37,7 +37,9 @@ Contract `checkablelaw.benchmark-reply/0.1`, with one `outcome`:
 What each `answer` needs:
 
 - `install`: `pinned_manifest`, `sha256:` and the SHA-256 of the package's `source.json`. A file that doesn't match its digest is `refused` with `digest_mismatch`. A package or store that would mix jurisdictions is `refused` with a code that contains `jurisdiction`.
-- `lookup`: a `checkablelaw.lookup-response/0.1`. The runner reads `outcome`, `jurisdiction`, `language`, `edition`, `provision` with `path`, `file` and `span`, and for citations `knowledge.as_known_on`.
-- `verify-citation`: `result` (`passed`, `failed` or `not_verified`) and `checks`, each `{check, status}` with status `passed`, `failed` or `not_supported`. The runner reads `edition`, `document_fingerprint`, `publisher_hash`, `span_fingerprint`, `xml_parent` and `windows_as_stated_now`. A check you leave out counts as unsupported.
+- `lookup`: a `checkablelaw.lookup-response/0.1`. The runner reads `outcome`, `jurisdiction`, `language`, `edition`, `provision` with `path`, `file` and `span`, and for citations `knowledge.as_known_on`. An answer without an outcome of that contract fails.
+- `verify-citation`: `result` (`passed`, `failed` or `not_verified`) and `checks`, each `{check, status}` with status `passed`, `failed` or `not_supported`. Give `edition`, `document_fingerprint`, `publisher_hash`, `span_fingerprint`, `xml_parent` and `windows_as_stated_now` once each, with `not_supported` for one you can't do. `withdrawn_passed_over` is optional. `result` is `passed` when every check passed, `failed` when one failed, and `not_verified` otherwise. A report that breaks these rules fails its case as `report_unusable`.
+
+The runner compares each check with the status that citation should get. A forgery refused by the wrong check fails, and so does any pass on a citation nothing supports. For an edition you can't credit, `edition` may say `failed` or `not_supported`, and every other check says `not_supported`.
 
 `saved_answer_replay` compares the whole answer with one the engine gave. Another implementation can fail it while every other check holds.

@@ -38,6 +38,79 @@ fn a_pack_with_text_or_a_mistyped_field_is_refused() {
     }
 }
 
+/// The optional fields hold text too, so they get the same limits.
+#[test]
+fn an_optional_field_of_another_type_or_length_is_refused() {
+    let long = "x".repeat(201);
+    let notice = |value: String| {
+        move |p: String| {
+            let start = p.find("\"notice\": ").unwrap() + 10;
+            let end = start + p[start..].find("\",").unwrap() + 1;
+            format!("{}{value}{}", &p[..start], &p[end..])
+        }
+    };
+    assert!(load("notice-kept", notice("\"short\"".into())).is_ok());
+    assert!(load("notice-long", notice(format!("\"{long}\""))).is_err());
+    assert!(load("notice-object", notice("{\"law\": \"x\"}".into())).is_err());
+    let issues = |value: String| {
+        move |p: String| {
+            p.replacen(
+                "\"kind\": \"install\",",
+                &format!("\"kind\": \"install\", \"known_issues\": {value},"),
+                1,
+            )
+        }
+    };
+    let known = "[{\"id\": \"LAW-1\", \"code\": \"refused\"}]";
+    assert!(load("issues-kept", issues(known.into())).is_ok());
+    for (name, value) in [
+        ("issues-object", format!("{{\"law\": \"{long}\"}}")),
+        ("issues-text", format!("\"{long}\"")),
+        ("issues-null", "null".into()),
+        ("issues-long", known.replace("LAW-1", &long)),
+        ("issues-markdown", known.replace("LAW-1", "[a](b)")),
+    ] {
+        assert!(load(name, issues(value)).is_err(), "{name}");
+    }
+}
+
+/// Two packs that share a Source must mean the same package by it.
+#[test]
+fn a_source_declared_twice_must_be_the_same_package() {
+    let load = |name: &str, first: &dyn Fn(String) -> String, second: &dyn Fn(String) -> String| {
+        let dir = std::env::temp_dir().join(format!("benchmark-twice-{}-{name}", std::process::id()));
+        fs::create_dir_all(&dir).unwrap();
+        let fixtures = root().join("fixtures").canonicalize().unwrap();
+        for (file, change) in [("synthetic-nl.json", first), ("synthetic-cross.json", second)] {
+            let pack = fs::read_to_string(root().join("packs").join(file)).unwrap();
+            fs::write(
+                dir.join(file),
+                change(pack.replace("../fixtures", fixtures.to_str().unwrap())),
+            )
+            .unwrap();
+        }
+        fs::write(
+            dir.join("suite.json"),
+            r#"{"contract":"checkablelaw.benchmark-suite/0.1","name":"t","version":"0.1.0","packs":["synthetic-nl.json","synthetic-cross.json"]}"#,
+        )
+        .unwrap();
+        let loaded = Suite::load(&dir.join("suite.json"), &[]);
+        fs::remove_dir_all(&dir).unwrap();
+        loaded
+    };
+    let same = |p: String| p;
+    let real = |p: String| p.replacen("\"synthetic\": true", "\"synthetic\": false", 1);
+    let absent = |p: String| p.replace("/synthetic-nl/package", "/absent");
+    let spelled = |p: String| p.replace("/synthetic-nl/package", "/synthetic-eu/../synthetic-nl/package");
+    assert!(load("same", &same, &same).is_ok());
+    assert!(load("spelled", &spelled, &same).is_ok());
+    assert!(load("absent-first", &absent, &same).is_err());
+    assert!(load("absent-second", &same, &absent).is_err());
+    assert!(load("absent-real", &|p| real(absent(p)), &same).is_err());
+    assert!(load("absent-both", &|p| real(absent(p)), &absent).is_err());
+    assert!(load("absent-alike", &absent, &absent).is_ok());
+}
+
 #[test]
 fn a_case_id_used_twice_is_refused() {
     let error = load("twice", |p| {

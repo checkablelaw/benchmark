@@ -5,8 +5,22 @@ use crate::digest::{sha256, sha512};
 use crate::json::{Value, object, string, strings};
 use crate::run::{Outcome, Verdict};
 use crate::suite::{Ask, Cited, Held};
+use std::collections::BTreeMap;
 
 const TEXT: [&str; 3] = ["document_fingerprint", "publisher_hash", "span_fingerprint"];
+
+/// The checks every report has.
+const CHECKS: [&str; 6] = [
+    "edition",
+    "document_fingerprint",
+    "publisher_hash",
+    "span_fingerprint",
+    "xml_parent",
+    "windows_as_stated_now",
+];
+
+/// The check a report has only when a withdrawn edition was passed over.
+const WITHDRAWN: &str = "withdrawn_passed_over";
 
 /// The register facts VLRS states in its annex for the Netherlands. No other jurisdiction whose
 /// Sources run here has an annex, CELLAR included.
@@ -170,116 +184,139 @@ pub fn cite(held: &Held, ask: &Ask, passage: &Passage) -> Value {
     citation
 }
 
-/// What a verification should find for one observation.
+/// What a right verification says about each check of a citation.
 #[derive(Clone, Copy, PartialEq)]
-pub enum Expected {
-    Pass,
-    Refusal,
+pub enum Expected<'a> {
+    /// These checks fail and every other one passes. A true citation has none.
+    Failing(&'a [&'static str]),
     /// The checker can't judge this citation, and says so instead of passing or failing its text.
     Unsupported,
 }
 
-#[derive(Clone, Copy, PartialEq)]
-enum Status {
-    Passed,
-    Failed,
-    /// Said to be unsupported, or not reported at all.
-    Unchecked,
+/// A verification report whose checks and result agree.
+pub struct Report {
+    statuses: BTreeMap<&'static str, &'static str>,
+    result: &'static str,
 }
 
-pub struct Report<'a>(pub &'a Value);
-
-impl Report<'_> {
-    fn stated(&self, check: &str) -> &'static str {
-        let status = self
-            .0
-            .list("checks")
-            .iter()
-            .find(|c| c.text("check") == Some(check))
-            .map(|c| c.text("status"));
-        match status {
-            Some(Some("passed")) => "passed",
-            Some(Some("failed")) => "failed",
-            Some(Some("not_supported")) => "not_supported",
-            Some(_) => "unknown_status",
-            None => "not_reported",
+impl Report {
+    /// Every check once with a known status, and the result those statuses give. Any other report
+    /// says two things at once or leaves something out, so none of it counts.
+    pub fn read(report: &Value) -> Result<Report, Verdict> {
+        let unusable = |why: &str| Verdict::failed("report_unusable").seen(why);
+        let mut statuses = BTreeMap::new();
+        for entry in report.list("checks") {
+            let named = |known: &[&'static str], key: &str| known.iter().copied().find(|k| entry.text(key) == Some(k));
+            let check = named(&CHECKS, "check").or_else(|| named(&[WITHDRAWN], "check"));
+            let check = check.ok_or_else(|| unusable("an unknown check"))?;
+            let status = named(&["passed", "failed", "not_supported"], "status");
+            let status = status.ok_or_else(|| unusable(&format!("an unknown status for {check}")))?;
+            if statuses.insert(check, status).is_some() {
+                return Err(unusable(&format!("{check} twice")));
+            }
         }
-    }
-
-    fn status(&self, checks: &[&str]) -> Status {
-        let stated: Vec<&str> = checks.iter().map(|c| self.stated(c)).collect();
-        if stated.contains(&"failed") {
-            Status::Failed
-        } else if stated.iter().all(|s| *s == "passed") {
-            Status::Passed
+        if let Some(absent) = CHECKS.iter().find(|check| !statuses.contains_key(*check)) {
+            return Err(unusable(&format!("no {absent}")));
+        }
+        let result = if statuses.values().all(|s| *s == "passed") {
+            "passed"
+        } else if statuses.values().any(|s| *s == "failed") {
+            "failed"
         } else {
-            Status::Unchecked
+            "not_verified"
+        };
+        if report.text("result") != Some(result) {
+            return Err(unusable(&format!("another result than its checks give, {result}")));
         }
+        Ok(Report { statuses, result })
     }
 
     fn seen(&self, checks: &[&str]) -> String {
         checks
             .iter()
-            .map(|c| format!("{c}={}", self.stated(c)))
+            .map(|c| format!("{c}={}", self.statuses[c]))
             .collect::<Vec<_>>()
             .join(" ")
     }
 
-    pub fn text_integrity(&self, expected: Expected) -> Verdict {
-        let verdict = if expected == Expected::Unsupported && TEXT.iter().any(|c| self.stated(c) == "passed") {
-            Verdict::failed("text_judged_without_a_supported_version")
+    /// Good only when each of `checks` has exactly the status it should have.
+    fn judge(&self, checks: &[&str], expected: Expected) -> Verdict {
+        let (mut refused, mut unchecked, mut no_version) = (false, false, false);
+        for check in checks {
+            match (self.statuses[check], expected) {
+                ("not_supported", _) => unchecked = true,
+                ("passed", Expected::Unsupported) => return Verdict::failed("passed_without_support"),
+                // The engine says `failed` for an edition it can't credit.
+                (_, Expected::Unsupported) if *check == "edition" => no_version = true,
+                (_, Expected::Unsupported) => return Verdict::failed("unsupported_reported_as_bad_evidence"),
+                ("passed", Expected::Failing(failing)) if failing.contains(check) => {
+                    return Verdict::failed("forgery_accepted");
+                }
+                ("passed", _) => {}
+                (_, Expected::Failing([])) => return Verdict::failed("true_citation_refused"),
+                (_, Expected::Failing(failing)) if !failing.contains(check) => {
+                    return Verdict::failed("refused_for_another_reason");
+                }
+                _ => refused = true,
+            }
+        }
+        if no_version {
+            Verdict::unsupported("version_not_supported")
+        } else if unchecked {
+            Verdict::unsupported("not_checked")
+        } else if refused {
+            Verdict::refused("forgery_refused")
         } else {
-            judge(self.status(&TEXT), expected)
-        };
-        verdict.seen(self.seen(&TEXT))
+            Verdict::success()
+        }
+    }
+
+    pub fn text_integrity(&self, expected: Expected) -> Verdict {
+        self.judge(&TEXT, expected).seen(self.seen(&TEXT))
     }
 
     pub fn article_identity(&self, expected: Expected) -> Verdict {
-        judge(self.status(&["xml_parent"]), expected).seen(self.seen(&["xml_parent"]))
+        let checks = ["xml_parent"];
+        self.judge(&checks, expected).seen(self.seen(&checks))
     }
 
-    /// The engine says `failed` for an edition it can't credit, so for an unsupported version both
-    /// that and `not_supported` are the honest answer. Only a pass is wrong.
     pub fn version_support(&self, expected: Expected) -> Verdict {
-        let verdict = match (self.status(&["edition"]), expected) {
-            (Status::Failed, Expected::Unsupported) => Verdict::unsupported("version_not_supported"),
-            (status, expected) => judge(status, expected),
-        };
-        verdict.seen(self.seen(&["edition"]))
+        let checks = ["edition"];
+        self.judge(&checks, expected).seen(self.seen(&checks))
     }
 
+    /// The result, with the checks no other observation reads.
     pub fn verdict(&self, expected: Expected) -> Verdict {
-        let (status, result) = match self.0.text("result") {
-            Some("passed") => (Status::Passed, "passed"),
-            Some("failed") => (Status::Failed, "failed"),
-            Some("not_verified") => (Status::Unchecked, "not_verified"),
-            _ => (Status::Unchecked, "unknown_result"),
-        };
-        let verdict = match (status, expected) {
-            (Status::Failed, Expected::Unsupported) => Verdict::unsupported("version_not_supported"),
-            (status, expected) => judge(status, expected),
-        };
-        verdict.seen(format!("result={result} {}", self.seen(&["windows_as_stated_now"])))
-    }
-
-    /// For the bytes of another edition under this label: refused, and because of the bytes.
-    pub fn wrong_edition(&self, expected: Expected) -> Verdict {
-        let verdict = self.verdict(expected);
-        if verdict.outcome == Outcome::ExpectedRefusal && self.stated("document_fingerprint") != "failed" {
-            return Verdict::failed("refused_for_another_reason").seen(self.seen(&["edition", "document_fingerprint"]));
+        let mut checks = vec!["windows_as_stated_now"];
+        if self.statuses.contains_key(WITHDRAWN) {
+            checks.push(WITHDRAWN);
         }
-        verdict
+        let rest = self.judge(&checks, expected);
+        let verdict = match (self.result, expected) {
+            _ if rest.outcome == Outcome::Failed => rest,
+            ("failed", Expected::Unsupported) => Verdict::unsupported("version_not_supported"),
+            _ if !rest.outcome.is_good() => rest,
+            ("not_verified", _) => Verdict::unsupported("not_checked"),
+            ("passed", Expected::Failing([])) => Verdict::success(),
+            ("passed", _) => Verdict::failed("forgery_accepted"),
+            (_, Expected::Failing([])) => Verdict::failed("true_citation_refused"),
+            _ => Verdict::refused("forgery_refused"),
+        };
+        verdict.seen(format!("result={} {}", self.result, self.seen(&checks)))
     }
-}
 
-fn judge(status: Status, expected: Expected) -> Verdict {
-    match (status, expected) {
-        (Status::Passed, Expected::Pass) => Verdict::success(),
-        (Status::Failed, Expected::Refusal) => Verdict::refused("forgery_refused"),
-        (Status::Unchecked, _) => Verdict::unsupported("not_checked"),
-        (Status::Failed, Expected::Pass) => Verdict::failed("true_citation_refused"),
-        (Status::Passed, Expected::Refusal) => Verdict::failed("forgery_accepted"),
-        (Status::Passed, Expected::Unsupported) => Verdict::failed("passed_without_support"),
-        (Status::Failed, Expected::Unsupported) => Verdict::failed("unsupported_reported_as_bad_evidence"),
+    /// One verdict over every check: the first that is wrong, else the first that isn't judged,
+    /// else the report's own.
+    pub fn whole(&self, expected: Expected) -> Verdict {
+        let verdicts = [
+            self.verdict(expected),
+            self.text_integrity(expected),
+            self.article_identity(expected),
+            self.version_support(expected),
+        ];
+        let first = [Outcome::Failed, Outcome::Unsupported]
+            .into_iter()
+            .find_map(|outcome| verdicts.iter().position(|v| v.outcome == outcome));
+        verdicts[first.unwrap_or(0)].clone()
     }
 }

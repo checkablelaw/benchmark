@@ -96,6 +96,154 @@ fn report(call: &Call, change: &[(&str, &str)], result: &str, reply: Reply) -> R
     Reply::Answered(answer)
 }
 
+/// Changes the report on the citations `wanted` accepts, and leaves its result as it was.
+fn on_report(wanted: impl Fn(&Value, &Value) -> bool + Sync, change: impl Fn(&mut Vec<Value>) + Sync) -> run::Run {
+    run_changed(|call, reply| match (call.operation, reply) {
+        (Operation::VerifyCitation, Reply::Answered(mut answer)) => {
+            if wanted(call.request.unwrap(), &answer)
+                && let Value::Object(map) = &mut answer
+                && let Some(Value::Array(checks)) = map.get_mut("checks")
+            {
+                change(checks);
+            }
+            Reply::Answered(answer)
+        }
+        (_, reply) => reply,
+    })
+}
+
+fn state(checks: &mut [Value], name: &str, status: &str) {
+    let check = checks.iter_mut().find(|c| c.text("check") == Some(name)).unwrap();
+    set(check, &["status"], text(status));
+}
+
+fn status_of<'a>(report: &'a Value, name: &str) -> Option<&'a str> {
+    let check = report.list("checks").iter().find(|c| c.text("check") == Some(name));
+    check.and_then(|c| c.text("status"))
+}
+
+const OLD_HASH: &str = "synthetic-nl/citation-short-span-old-hash";
+
+fn is_old_hash(_: &Value, report: &Value) -> bool {
+    status_of(report, "document_fingerprint") == Some("passed")
+        && status_of(report, "span_fingerprint") == Some("failed")
+}
+
+/// A stale span has one cause. Blaming the whole document refuses it for another reason.
+#[test]
+fn a_forgery_refused_for_another_reason_fails() {
+    for span in ["passed", "failed"] {
+        let run = on_report(is_old_hash, |checks| {
+            state(checks, "document_fingerprint", "failed");
+            state(checks, "span_fingerprint", span);
+        });
+        let row = row(&run, &format!("{OLD_HASH}/text-integrity"));
+        assert_eq!(row.outcome.name(), "failed", "span {span}");
+        assert_eq!(run.conclusion(), "failed", "span {span}");
+    }
+}
+
+/// The article of a wrong edition can't be judged where its register has no annex, and a Dutch one
+/// is refused for every reason its bytes give.
+#[test]
+fn a_wrong_edition_is_judged_on_every_check() {
+    let is_forged = |register: &'static str, end: i64| {
+        move |request: &Value, _: &Value| {
+            request.text("register") == Some(register) && request.at(&["span", "end"]) == Some(&Value::Integer(end))
+        }
+    };
+    for check in [
+        "document_fingerprint",
+        "publisher_hash",
+        "span_fingerprint",
+        "xml_parent",
+        "windows_as_stated_now",
+    ] {
+        let run = on_report(is_forged("cellar", 583), |checks| state(checks, check, "passed"));
+        let row = row(&run, "synthetic-eu/wrong-edition/citation-refused");
+        assert_eq!(row.outcome.name(), "failed", "eu {check}");
+    }
+    for check in [
+        "document_fingerprint",
+        "publisher_hash",
+        "span_fingerprint",
+        "xml_parent",
+    ] {
+        let run = on_report(is_forged("bwb", 662), |checks| state(checks, check, "passed"));
+        let row = row(&run, "synthetic-nl/wrong-edition/citation-refused");
+        assert_eq!(row.outcome.name(), "failed", "nl {check}");
+    }
+    let run = on_report(is_forged("bwb", 662), |checks| state(checks, "edition", "failed"));
+    let row = row(&run, "synthetic-nl/wrong-edition/citation-refused");
+    assert_eq!(row.outcome.name(), "failed", "nl edition");
+}
+
+/// A report that contradicts itself is evidence of nothing.
+#[test]
+fn a_report_that_contradicts_itself_fails_the_true_citation() {
+    let is_passed = |_: &Value, report: &Value| report.text("result") == Some("passed");
+    let entry = |name: &str, status: &str| {
+        let mut entry = Value::Object(Default::default());
+        set(&mut entry, &["check"], text(name));
+        set(&mut entry, &["status"], text(status));
+        entry
+    };
+    type Change<'a> = &'a (dyn Fn(&mut Vec<Value>) + Sync);
+    let changes: [(&str, Change); 6] = [
+        ("a repeated check", &|checks| checks.push(entry("xml_parent", "failed"))),
+        ("the same twice", &|checks| checks.push(entry("xml_parent", "passed"))),
+        ("a failed check", &|checks| {
+            state(checks, "windows_as_stated_now", "failed")
+        }),
+        ("an unknown check", &|checks| checks.push(entry("vibes", "passed"))),
+        ("an unknown status", &|checks| {
+            state(checks, "windows_as_stated_now", "fine")
+        }),
+        ("a check left out", &|checks| {
+            checks.retain(|c| c.text("check") != Some("windows_as_stated_now"));
+        }),
+    ];
+    for (name, change) in changes {
+        let run = on_report(is_passed, change);
+        for check in ["text-integrity", "article-identity", "version-support", "verdict"] {
+            let row = row(&run, &format!("synthetic-nl/citation-original/{check}"));
+            assert_eq!(row.outcome.name(), "failed", "{name}: {check}");
+        }
+        assert_eq!(run.conclusion(), "failed", "{name}");
+    }
+}
+
+/// The engine adds this check when a withdrawn edition was passed over.
+#[test]
+fn the_check_on_withdrawn_editions_is_optional_and_counts() {
+    let with = |status: &'static str, result: &'static str| {
+        run_changed(move |call, reply| match (call.operation, reply) {
+            (Operation::VerifyCitation, Reply::Answered(mut answer)) if answer.text("result") == Some("passed") => {
+                let mut checks = answer.list("checks").to_vec();
+                let mut entry = checks[0].clone();
+                set(&mut entry, &["check"], text("withdrawn_passed_over"));
+                set(&mut entry, &["status"], text(status));
+                checks.push(entry);
+                answer.insert("checks", Value::Array(checks));
+                answer.insert("result", text(result));
+                Reply::Answered(answer)
+            }
+            (_, reply) => reply,
+        })
+    };
+    let id = "synthetic-nl/citation-original/verdict";
+    assert_eq!(outcome(&with("passed", "passed"), id), "success");
+    assert_eq!(outcome(&with("failed", "failed"), id), "failed");
+    // The forged report fails already, so only this check says it failed for one reason too many.
+    let run = on_report(is_old_hash, |checks| {
+        let mut entry = checks[0].clone();
+        set(&mut entry, &["check"], text("withdrawn_passed_over"));
+        set(&mut entry, &["status"], text("failed"));
+        checks.push(entry);
+    });
+    assert_eq!(outcome(&run, &format!("{OLD_HASH}/verdict")), "failed");
+}
+
 /// What the released check 0.1.0 did in LAW-91: it checks bytes, so a relabelled article passes.
 #[test]
 fn a_checker_that_reads_bytes_only_fails_the_relabelled_article() {
@@ -206,6 +354,90 @@ fn a_refusal_for_another_reason_is_not_the_expected_one() {
         outcome(&run, "synthetic-nl/modified-bytes/changed-byte-refused"),
         "failed"
     );
+}
+
+/// A rehashed copy is another package with a digest of its own. Any other digest is no evidence that
+/// the pin would catch it.
+#[test]
+fn a_rehashed_copy_must_get_the_digest_of_its_own_source_json() {
+    let run = run_changed(|call, reply| match reply {
+        Reply::Answered(mut answer) if call.scope.contains("+rehashed") => {
+            set(
+                &mut answer,
+                &["pinned_manifest"],
+                text(&format!("sha256:{}", "0".repeat(64))),
+            );
+            Reply::Answered(answer)
+        }
+        reply => reply,
+    });
+    for pack in ["synthetic-nl", "synthetic-eu"] {
+        assert_eq!(
+            outcome(&run, &format!("{pack}/modified-bytes/rehashed-copy-refused")),
+            "failed",
+            "{pack}"
+        );
+    }
+}
+
+const MIXED_STORE: &str = "synthetic-cross/mixed-store/jurisdictions-kept-apart";
+
+/// LAW-112 is a store that says it no longer has a work. No answer at all isn't that.
+#[test]
+fn only_a_real_answer_can_be_a_known_failure() {
+    let no_outcome = |outcome: Option<&'static str>| {
+        run_changed(move |call, reply| match reply {
+            Reply::Answered(answer)
+                if call.scope.starts_with("one-store") && answer.text("outcome") == Some("work_not_in_package") =>
+            {
+                let mut empty = Value::Object(Default::default());
+                if let Some(outcome) = outcome {
+                    set(&mut empty, &["outcome"], text(outcome));
+                }
+                Reply::Answered(empty)
+            }
+            reply => reply,
+        })
+    };
+    for given in [None, Some("gone"), Some("edition_not_held")] {
+        let run = no_outcome(given);
+        let row = row(&run, MIXED_STORE);
+        assert_eq!(row.outcome.name(), "failed", "{given:?}");
+        assert_eq!(row.known_issue, None, "{given:?}");
+        assert_eq!(run.conclusion(), "failed", "{given:?}");
+    }
+    // The Source is lost as known, but the store says nothing about the other jurisdiction's work.
+    let run = run_changed(|call, reply| match (call.request, reply) {
+        (Some(request), Reply::Answered(_))
+            if call.scope.starts_with("one-store")
+                && request.text("work").unwrap().starts_with("BWBR")
+                    != (request.text("jurisdiction") == Some("nl")) =>
+        {
+            Reply::Answered(Value::Object(Default::default()))
+        }
+        (_, reply) => reply,
+    });
+    assert_eq!(row(&run, MIXED_STORE).code, "no_lookup_outcome");
+    assert_eq!(run.conclusion(), "failed");
+    let run = run_changed(|call, reply| match reply {
+        Reply::Answered(answer) if call.scope.starts_with("one-package") && answer.text("outcome") == Some("found") => {
+            let mut bare = Value::Object(Default::default());
+            set(&mut bare, &["outcome"], text("found"));
+            Reply::Answered(bare)
+        }
+        reply => reply,
+    });
+    assert_eq!(row(&run, MIXED_PACKAGE).known_issue, None);
+    assert_eq!(run.conclusion(), "failed");
+}
+
+#[test]
+fn known_failures_without_one_check_that_held_are_no_evidence() {
+    let mut run = run::run(&suite(), &recorded(), &[]).unwrap();
+    assert_eq!(run.conclusion(), "known_failures");
+    run.rows.retain(|r| r.known_issue.is_some());
+    assert_eq!(run.rows.len(), 2);
+    assert_eq!(run.conclusion(), "nothing_passed");
 }
 
 #[test]
@@ -349,6 +581,48 @@ fn the_live_engine_gives_what_the_recording_gives() {
     assert_eq!(live.rows, replayed.rows);
 }
 
+/// Article 1 has the same bytes at the same place in both Dutch editions. Only the file tells them
+/// apart, so the engine is right to pass the span and the article.
+#[test]
+#[ignore = "set CHECKABLE_ENGINE to an engine built at 728f1f8"]
+fn a_wrong_edition_with_an_unchanged_article_is_refused_for_its_file() {
+    use checkable_benchmark::digest::sha256;
+    use checkable_benchmark::implementation::Checkable;
+    use checkable_benchmark::json;
+    use checkable_benchmark::suite::Suite;
+    let engine = std::env::var("CHECKABLE_ENGINE").expect("CHECKABLE_ENGINE names the checkable binary");
+    let package = root().join("fixtures/synthetic-nl/package").canonicalize().unwrap();
+    let file = std::fs::read(package.join("inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml")).unwrap();
+    let mut pack = json::parse(&std::fs::read_to_string(root().join("packs/synthetic-nl.json")).unwrap()).unwrap();
+    let mut case = pack
+        .list("cases")
+        .iter()
+        .find(|c| c.text("id") == Some("wrong-edition"))
+        .unwrap()
+        .clone();
+    set(&mut case, &["ask", "article"], text("1"));
+    set(&mut case, &["expect", "path"], text("/Boek9/Artikel1"));
+    set(&mut case, &["expect", "start"], Value::Integer(240));
+    set(&mut case, &["expect", "end"], Value::Integer(383));
+    set(&mut case, &["expect", "span_sha256"], text(&sha256(&file[240..383])));
+    pack.insert("cases", Value::Array(vec![case]));
+    let dir = std::env::temp_dir().join(format!("benchmark-unchanged-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("pack.json"), pack.pretty()).unwrap();
+    std::fs::write(
+        dir.join("suite.json"),
+        r#"{"contract":"checkablelaw.benchmark-suite/0.1","name":"t","version":"0.1.0","packs":["pack.json"]}"#,
+    )
+    .unwrap();
+    let suite = Suite::load(&dir.join("suite.json"), &[("nl".into(), package)]);
+    std::fs::remove_dir_all(&dir).unwrap();
+    let run = run::run(&suite.unwrap(), &Checkable::new(engine.into()), &[]).unwrap();
+    for check in ["wrong-label-refused", "citation-refused"] {
+        let row = row(&run, &format!("synthetic-nl/wrong-edition/{check}"));
+        assert_eq!(row.outcome.name(), "expected_refusal", "{check}: {row:?}");
+    }
+}
+
 /// No VLRS annex covers the EU Source and the package lacks the 2023 edition, so a checker that
 /// passes either has claimed something it can't know.
 #[test]
@@ -361,6 +635,7 @@ fn a_pass_where_nothing_supports_one_fails() {
                 "publisher_hash",
                 "span_fingerprint",
                 "xml_parent",
+                "windows_as_stated_now",
             ];
             report(call, &all.map(|check| (check, "passed")), "passed", reply)
         }

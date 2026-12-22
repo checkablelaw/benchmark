@@ -34,7 +34,16 @@ pub fn compare(base: &Value, head: &Value, sources: &[String]) -> Result<Compari
         return Err(format!("neither result has a source {unknown}"));
     }
     let sources_changed = sources_changed(base, head, sources);
+    // A missing check is in no row, so against such a base it could stay lost unseen.
+    if base.at(&["missing"]) != Some(&Value::Array(Vec::new()))
+        || base.at(&["counts", "missing"]) != Some(&Value::Integer(0))
+    {
+        return Err("the base: it has missing checks or doesn't state that it has none".into());
+    }
     let base = rows(base, sources).map_err(|e| format!("the base: {e}"))?;
+    if base.is_empty() {
+        return Err("the base: no checks to compare".into());
+    }
     let mut head = rows(head, sources).map_err(|e| format!("this result: {e}"))?;
     let mut comparison = Comparison::default();
     for (id, before) in base {
@@ -94,9 +103,6 @@ fn rows<'a>(result: &'a Value, sources: &[String]) -> Result<BTreeMap<&'a str, R
         if rows.insert(id, row).is_some() {
             return Err(format!("{id} is listed twice"));
         }
-    }
-    if rows.is_empty() {
-        return Err("no checks to compare".into());
     }
     Ok(rows)
 }

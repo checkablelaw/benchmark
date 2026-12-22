@@ -52,7 +52,7 @@ Two runs on the same inputs give the same bytes, apart from `date`. `--date` fix
 checkable-benchmark run ... --base base.json --base-sha256 <hex> [--source nl]
 ```
 
-The base is an earlier `result.json`. The comparison goes check by check, so a gain never pays for a loss. It fails when:
+The base is an earlier `result.json` without missing checks: another one is refused with exit code 2, since it can't show what it already lost. The comparison goes check by check, so a gain never pays for a loss. It fails when:
 
 - a check that held no longer does, also when it became unsupported or skipped;
 - a check now fails that didn't before;

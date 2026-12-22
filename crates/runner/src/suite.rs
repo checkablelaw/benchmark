@@ -12,6 +12,23 @@ const PACK: &str = "checkablelaw.benchmark-pack/0.1";
 const MANIFEST: &str = "checkablelaw.source-manifest/0.1";
 const LONGEST_STRING: usize = 200;
 
+/// The outcomes a `checkablelaw.lookup-response/0.1` can have.
+pub const LOOKUP_OUTCOMES: [&str; 13] = [
+    "found",
+    "absent_in_edition",
+    "ambiguous_in_edition",
+    "not_indexed",
+    "edition_not_held",
+    "not_observed",
+    "unsupported_format",
+    "outside_coverage",
+    "not_confirmed",
+    "not_shown",
+    "outside_knowledge",
+    "work_not_in_package",
+    "invalid_request",
+];
+
 pub struct Suite {
     pub name: String,
     pub version: String,
@@ -31,6 +48,8 @@ pub struct Source {
     pub key: String,
     pub package: PathBuf,
     pub pinned_sha256: String,
+    /// What the packs say, and the package too when it's there.
+    pub synthetic: bool,
     /// `None` when the package isn't there.
     pub held: Option<Held>,
 }
@@ -148,7 +167,8 @@ impl Suite {
         };
         let base = path.parent().unwrap_or(Path::new("."));
         for pack in suite.list("packs") {
-            let file = base.join(pack.as_str().ok_or("packs is a list of file names")?);
+            let name = pack.as_str().filter(|name| name.len() <= LONGEST_STRING);
+            let file = base.join(name.ok_or("packs is a list of file names")?);
             loaded
                 .add(&file, packages)
                 .map_err(|e| format!("{}: {e}", file.display()))?;
@@ -173,6 +193,9 @@ impl Suite {
             &["notice"],
         )?;
         contract(&pack, PACK)?;
+        if pack.at(&["notice"]).is_some() {
+            required(&pack, "notice")?;
+        }
         let Some(Value::Bool(synthetic)) = pack.at(&["synthetic"]) else {
             return Err("synthetic must be true or false".into());
         };
@@ -197,8 +220,14 @@ impl Suite {
                     .join(required(source, "package")?),
             };
             let pinned_sha256 = digest(source, "source_json_sha256", 64)?;
-            if self.sources.get(key).is_some_and(|s| s.pinned_sha256 != pinned_sha256) {
-                return Err(format!("another pack pins source {key} to another digest"));
+            if let Some(earlier) = self.sources.get(key)
+                && (earlier.pinned_sha256 != pinned_sha256
+                    || earlier.synthetic != *synthetic
+                    || !is_same_folder(&earlier.package, &package))
+            {
+                return Err(format!(
+                    "another pack gives source {key} another package, digest or synthetic flag"
+                ));
             }
             let held = Held::read(&package)?;
             if let Some(held) = &held
@@ -212,6 +241,7 @@ impl Suite {
                 key: key.clone(),
                 package,
                 pinned_sha256,
+                synthetic: *synthetic,
                 held,
             };
             self.sources.insert(key.clone(), source);
@@ -360,9 +390,15 @@ impl Case {
             _ => vec![required(case, "source")?],
         };
         let mut known_issues = Vec::new();
-        for issue in case.list("known_issues") {
-            fields(issue, &["id", "code"], &[])?;
-            known_issues.push((required(issue, "id")?, required(issue, "code")?));
+        match case.at(&["known_issues"]) {
+            None => {}
+            Some(Value::Array(issues)) => {
+                for issue in issues {
+                    fields(issue, &["id", "code"], &[])?;
+                    known_issues.push((identifier(issue, "id")?, identifier(issue, "code")?));
+                }
+            }
+            Some(_) => return Err("known_issues is a list".into()),
         }
         let mut definition = case.clone();
         if let Value::Object(map) = &mut definition {
@@ -385,7 +421,8 @@ fn refused(case: &Value, only: &[&str]) -> Result<Body, String> {
     let expect = case.at(&["expect"]).ok_or("no expect")?;
     fields(expect, &["outcome"], &["edition"])?;
     let outcome = required(expect, "outcome")?;
-    if outcome == "found" || (!only.is_empty() && !only.contains(&outcome.as_str())) {
+    let is_refusal = outcome != "found" && LOOKUP_OUTCOMES.contains(&outcome.as_str());
+    if !is_refusal || (!only.is_empty() && !only.contains(&outcome.as_str())) {
         return Err(format!("this kind can't expect {outcome}"));
     }
     let edition = expect
@@ -548,9 +585,15 @@ fn required(value: &Value, key: &str) -> Result<String, String> {
     }
 }
 
+/// The same folder, however the packs spell its path.
+fn is_same_folder(one: &Path, other: &Path) -> bool {
+    let real = |path: &Path| fs::canonicalize(path).ok();
+    one == other || real(one).is_some_and(|folder| real(other) == Some(folder))
+}
+
 /// Ids join into paths and Markdown, so they stay plain.
 fn is_plain(id: &str) -> bool {
-    !id.is_empty() && id.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b))
+    (1..=LONGEST_STRING).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b))
 }
 
 fn identifier(value: &Value, key: &str) -> Result<String, String> {

@@ -6,7 +6,7 @@ use crate::compare::{Comparison, compare};
 use crate::digest::{sha256, sha512};
 use crate::implementation::{Call, Implementation, Operation, Reply};
 use crate::json::{Value, object, string, strings};
-use crate::suite::{Ask, Body, Case, Forgery, Held, Question, Source, Suite};
+use crate::suite::{Ask, Body, Case, Forgery, Held, LOOKUP_OUTCOMES, Question, Source, Suite};
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Component, Path, PathBuf};
@@ -342,7 +342,7 @@ pub fn run(suite: &Suite, implementation: &dyn Implementation, only: &[String]) 
         worse_than_base: false,
         tool: Value::Null,
         diagnostics: session.diagnostics.into_inner().unwrap_or_else(PoisonError::into_inner),
-        synthetic: used.iter().all(|p| p.synthetic),
+        synthetic: keys.iter().all(|key| suite.sources[*key].synthetic),
         suite: object([
             ("name", string(&suite.name)),
             ("version", string(&suite.version)),
@@ -368,10 +368,7 @@ fn describe(source: &Source) -> Value {
         for key in ["jurisdiction", "language", "register", "package"] {
             described.insert(key, held.manifest.at(&[key]).cloned().unwrap_or(Value::Null));
         }
-        described.insert(
-            "synthetic",
-            Value::Bool(held.manifest.at(&["synthetic"]) == Some(&Value::Bool(true))),
-        );
+        described.insert("synthetic", Value::Bool(source.synthetic));
     }
     described
 }
@@ -433,13 +430,18 @@ impl Session<'_> {
     }
 
     fn ask(&self, operation: Operation, scope: &str, store: &Path, request: &Value) -> Result<Value, Verdict> {
-        answered(self.call(&Call {
+        let answer = answered(self.call(&Call {
             operation,
             scope,
             package: None,
             store,
             request: Some(request),
-        }))
+        }))?;
+        let outcome = answer.text("outcome").unwrap_or("none");
+        if operation == Operation::Lookup && !LOOKUP_OUTCOMES.contains(&outcome) {
+            return Err(Verdict::failed("no_lookup_outcome").seen(outcome));
+        }
+        Ok(answer)
     }
 
     /// Asks the store that holds only this Source.
@@ -453,6 +455,10 @@ impl Session<'_> {
             Operation::Lookup,
             &ask.request(self.held(key).text("jurisdiction")),
         )
+    }
+
+    fn verify(&self, key: &str, citation: &Value) -> Result<Report, Verdict> {
+        Report::read(&self.ask_source(key, Operation::VerifyCitation, citation)?)
     }
 
     /// Only for a Source `examine` has found present.
@@ -548,14 +554,11 @@ impl Session<'_> {
                 set("rehashed-copy-refused", rehashed);
             }
             Body::WrongEdition { question, other_as_of } => {
-                let (label, passage) = self.wrong_edition(source, held, question, other_as_of)?;
+                let (label, passage, failing) = self.wrong_edition(source, held, question, other_as_of)?;
                 set("wrong-label-refused", label);
                 let citation = citation::cite(held, &question.ask, &passage);
-                let report = self.ask_source(key, Operation::VerifyCitation, &citation)?;
-                set(
-                    "citation-refused",
-                    Report(&report).wrong_edition(expect(held, Expected::Refusal)),
-                );
+                let report = self.verify(key, &citation)?;
+                set("citation-refused", report.whole(expect(held, &failing)));
             }
             Body::SavedAnswer { ask, answer_sha256 } => {
                 let digest = sha256(self.lookup(key, ask)?.canonical().as_bytes());
@@ -589,24 +592,17 @@ impl Session<'_> {
                         Verdict::new(Outcome::Skipped, "bytes_alone_name_no_article"),
                     );
                 }
-                let report = self.ask_source(key, Operation::VerifyCitation, &citation)?;
-                let broken_when = |broken| if broken { Expected::Refusal } else { Expected::Pass };
-                let forged = broken_when(*forgery != Forgery::None);
-                let text = broken_when(*forgery == Forgery::ShortSpanOldHash);
-                set_report(
-                    &mut set,
-                    &report,
-                    expect(held, text),
-                    expect(held, forged),
-                    expect(held, Expected::Pass),
-                );
+                let failing: &[&str] = match forgery {
+                    Forgery::None => &[],
+                    Forgery::Relabelled(_) | Forgery::ShortSpanRehashed => &["xml_parent"],
+                    Forgery::ShortSpanOldHash => &["span_fingerprint", "xml_parent"],
+                };
+                set_report(&mut set, &self.verify(key, &citation)?, expect(held, failing));
             }
             Body::CitationNotHeld { ask, cited } => {
                 let passage = Passage::not_held(held, ask, cited).ok_or_else(|| Verdict::failed("work_not_listed"))?;
                 let citation = citation::cite(held, ask, &passage);
-                let report = self.ask_source(key, Operation::VerifyCitation, &citation)?;
-                let unsupported = Expected::Unsupported;
-                set_report(&mut set, &report, unsupported, unsupported, unsupported);
+                set_report(&mut set, &self.verify(key, &citation)?, Expected::Unsupported);
             }
             Body::Mixed { into_store, questions } => {
                 set("jurisdictions-kept-apart", self.mixed(*into_store, questions)?);
@@ -722,12 +718,15 @@ impl Session<'_> {
         };
         let mut manifest = held.manifest.clone();
         restate(&mut manifest, file, &sha256(&bytes), &sha512(&bytes));
-        let rehashed = match answered(install("rehashed", manifest.pretty().as_bytes())?) {
+        let manifest = manifest.pretty();
+        let own = format!("sha256:{}", sha256(manifest.as_bytes()));
+        let rehashed = match answered(install("rehashed", manifest.as_bytes())?) {
             Ok(report) => match report.text("pinned_manifest") {
+                Some(pin) if pin == own => Verdict::refused("digest_is_not_the_pinned_one"),
                 Some(pin) if pin == format!("sha256:{}", source.pinned_sha256) => {
                     Verdict::failed("changed_package_has_the_pinned_digest")
                 }
-                Some(_) => Verdict::refused("digest_is_not_the_pinned_one"),
+                Some(pin) => Verdict::failed("another_digest_reported").seen(pin),
                 None => Verdict::failed("no_digest_reported"),
             },
             Err(verdict) => verdict,
@@ -736,15 +735,17 @@ impl Session<'_> {
     }
 
     /// The bytes of the edition in force on `other_as_of`, under the label of the expected one.
-    /// Every hash fits those bytes, so only the reference for the label can tell.
+    /// Every hash fits those bytes, so only the reference for the label can tell. Also names the
+    /// checks a citation of them must fail.
     fn wrong_edition(
         &self,
         source: &Source,
         held: &Held,
         question: &Question,
         other_as_of: &str,
-    ) -> Result<(Verdict, Passage), Verdict> {
+    ) -> Result<(Verdict, Passage, Vec<&'static str>), Verdict> {
         let mut forged = self.expected_answer(source, held, question)?;
+        let labelled = named_file(source, &forged)?;
         let other = self.lookup(
             &source.key,
             &Ask {
@@ -771,7 +772,16 @@ impl Session<'_> {
         } else {
             Verdict::failed("wrong_label_accepted")
         };
-        Ok((label, passage(&forged, &bytes)?))
+        let passage = passage(&forged, &bytes)?;
+        let mut failing = vec!["document_fingerprint", "publisher_hash"];
+        // Two editions can have the same article at the same place, and then only the file differs.
+        if labelled.get(passage.start..passage.end) != bytes.get(passage.start..passage.end) {
+            failing.push("span_fingerprint");
+        }
+        if (passage.start, passage.end) != (question.expect.start, question.expect.end) {
+            failing.push("xml_parent");
+        }
+        Ok((label, passage, failing))
     }
 
     /// One package holds one Source, so a mixed package must be refused at install and no answer
@@ -801,6 +811,16 @@ impl Session<'_> {
         }
 
         let other_jurisdiction = Verdict::failed("answered_as_another_jurisdiction");
+        let holds = |key: &str, question: &Question, answer: &Value, check: &str| {
+            check_answer(&self.suite.sources[key], self.held(key), question, answer, check)
+                .outcome
+                .is_good()
+        };
+        // Right but for its label. A known issue names this code, so nothing less may get it.
+        let is_mislabelled = |key: &str, question: &Question, answer: &Value| {
+            let wrong = ANSWER.iter().filter(|(check, _)| !holds(key, question, answer, check));
+            wrong.map(|(check, _)| *check).eq(["jurisdiction-and-language"])
+        };
         for (key, question) in questions {
             let own = self.held(key).text("jurisdiction");
             for (other, _) in questions {
@@ -810,34 +830,31 @@ impl Session<'_> {
                 }
                 let answer = self.ask(Operation::Lookup, &scope, &store, &question.ask.request(asked))?;
                 if answer.text("outcome") == Some("found") {
-                    return Ok(other_jurisdiction.seen(format!("{} found as {asked}", question.ask.work)));
+                    let verdict = if is_mislabelled(key, question, &answer) {
+                        other_jurisdiction
+                    } else {
+                        Verdict::failed("another_answer")
+                    };
+                    return Ok(verdict.seen(format!("{} found as {asked}", question.ask.work)));
                 }
             }
         }
         let mut answered = false;
         for (key, question) in questions {
-            let held = self.held(key);
-            let request = question.ask.request(held.text("jurisdiction"));
+            let request = question.ask.request(self.held(key).text("jurisdiction"));
             let answer = self.ask(Operation::Lookup, &scope, &store, &request)?;
-            let holds = |check| {
-                check_answer(&self.suite.sources[key], held, question, &answer, check)
-                    .outcome
-                    .is_good()
-            };
-            if ANSWER.iter().all(|(check, _)| holds(check)) {
+            if ANSWER.iter().all(|(check, _)| holds(key, question, &answer, check)) {
                 answered = true;
                 continue;
             }
-            if answer.text("outcome") == Some("found") {
-                let mislabelled = !holds("jurisdiction-and-language");
-                return Ok(if mislabelled {
-                    other_jurisdiction
-                } else {
-                    Verdict::failed("another_answer")
-                });
-            }
-            if into_store {
-                return Ok(Verdict::failed("source_lost_from_store").seen(key));
+            match answer.text("outcome").unwrap_or("none") {
+                "found" if is_mislabelled(key, question, &answer) => return Ok(other_jurisdiction),
+                "found" => return Ok(Verdict::failed("another_answer")),
+                "work_not_in_package" if into_store => {
+                    return Ok(Verdict::failed("source_lost_from_store").seen(key));
+                }
+                outcome if into_store => return Ok(Verdict::failed("not_found").seen(outcome)),
+                _ => {}
             }
         }
         Ok(match (into_store, answered) {
@@ -899,26 +916,19 @@ fn equal(holds: bool, otherwise: &str) -> Verdict {
 }
 
 /// A register without a VLRS annex can't be cited yet, so nothing about it can pass.
-fn expect(held: &Held, expected: Expected) -> Expected {
+fn expect<'a>(held: &Held, failing: &'a [&'static str]) -> Expected<'a> {
     if citation::has_annex(held) {
-        expected
+        Expected::Failing(failing)
     } else {
         Expected::Unsupported
     }
 }
 
-fn set_report(
-    set: &mut impl FnMut(&str, Verdict),
-    report: &Value,
-    text: Expected,
-    article: Expected,
-    version: Expected,
-) {
-    let report = Report(report);
-    set("text-integrity", report.text_integrity(text));
-    set("article-identity", report.article_identity(article));
-    set("version-support", report.version_support(version));
-    set("verdict", report.verdict(article));
+fn set_report(set: &mut impl FnMut(&str, Verdict), report: &Report, expected: Expected) {
+    set("text-integrity", report.text_integrity(expected));
+    set("article-identity", report.article_identity(expected));
+    set("version-support", report.version_support(expected));
+    set("verdict", report.verdict(expected));
 }
 
 fn check_answer(source: &Source, held: &Held, question: &Question, answer: &Value, check: &str) -> Verdict {
@@ -1073,25 +1083,20 @@ impl Run {
         Ok(comparison)
     }
 
-    /// `worse_than_base` before anything else, then `passed`, `known_failures` when every failure is
-    /// one a pack names, `nothing_passed` when no check gave evidence, or `failed`. A missing check
-    /// fails the run.
+    /// `worse_than_base` before anything else, then `failed` for a missing check or a failure no pack
+    /// names, `nothing_passed` when no check gave evidence, `known_failures`, or `passed`.
     pub fn conclusion(&self) -> &'static str {
-        let mut failed = self.rows.iter().filter(|r| r.outcome == Outcome::Failed).peekable();
+        let failed = || self.rows.iter().filter(|r| r.outcome == Outcome::Failed);
         if self.worse_than_base {
             "worse_than_base"
-        } else if !self.missing.is_empty() {
+        } else if !self.missing.is_empty() || failed().any(|r| r.known_issue.is_none()) {
             "failed"
-        } else if failed.peek().is_some() {
-            if failed.all(|r| r.known_issue.is_some()) {
-                "known_failures"
-            } else {
-                "failed"
-            }
-        } else if self.rows.iter().any(|r| r.outcome.is_good()) {
-            "passed"
-        } else {
+        } else if !self.rows.iter().any(|r| r.outcome.is_good()) {
             "nothing_passed"
+        } else if failed().next().is_some() {
+            "known_failures"
+        } else {
+            "passed"
         }
     }
 

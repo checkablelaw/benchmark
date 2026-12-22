@@ -2,6 +2,7 @@ mod common;
 use checkable_benchmark::compare::compare;
 use checkable_benchmark::json::{self, Value};
 use checkable_benchmark::run;
+use checkable_benchmark::suite::Suite;
 use common::*;
 
 fn result() -> Value {
@@ -95,6 +96,32 @@ fn a_result_with_a_repeated_or_unknown_row_is_refused() {
     change(&mut unknown, CITED, "outcome", "passed");
     assert!(compare(&result(), &unknown, &[]).is_err());
     assert!(compare(&json::parse("{}").unwrap(), &result(), &[]).is_err());
+}
+
+/// Its missing checks are in no row, so nothing would notice that they stay lost.
+#[test]
+fn a_base_with_missing_checks_is_refused() {
+    let absent = Suite::load(&root().join("suite.json"), &[("eu".into(), "/nonexistent".into())]).unwrap();
+    let base = run::run(&absent, &recorded(), &[]).unwrap().to_json("2026-12-22");
+    for sources in [&[][..], &["nl".to_string()]] {
+        let error = compare(&base, &result(), sources).unwrap_err();
+        assert!(error.contains("missing"), "{error}");
+    }
+    let mut unstated = result();
+    let Value::Object(map) = &mut unstated else {
+        unreachable!()
+    };
+    map.remove("missing");
+    assert!(compare(&unstated, &result(), &[]).is_err());
+}
+
+#[test]
+fn a_result_without_any_row_lost_the_whole_base() {
+    let mut head = result();
+    let all = checks(&mut head).len();
+    checks(&mut head).clear();
+    assert_eq!(compare(&result(), &head, &[]).unwrap().lost.len(), all);
+    assert!(compare(&head, &result(), &[]).is_err());
 }
 
 /// A new package under the same cases can be a normal update, so it's named and not failed.

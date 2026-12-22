@@ -28,7 +28,7 @@ Pack paths are relative to the suite, package paths to the pack. `--package <sou
 }
 ```
 
-`synthetic` must be `true` exactly when the package's `source.json` says `"synthetic": true`. An optional `notice` is for readers. Raise `version` when cases change. Keep one jurisdiction per package.
+`synthetic` must be `true` exactly when the package's `source.json` says `"synthetic": true`. Two packs in a suite can share a source key only for the same package, digest and `synthetic`. An optional `notice` is for readers. Raise `version` when cases change. Keep one jurisdiction per package.
 
 ## Cases
 
