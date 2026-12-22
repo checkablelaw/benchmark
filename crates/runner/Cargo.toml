@@ -5,4 +5,5 @@ version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
+repository = "https://github.com/checkablelaw/benchmark"
 publish.workspace = true

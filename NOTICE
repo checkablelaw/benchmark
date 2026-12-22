@@ -1,0 +1,25 @@
+Checkable Law benchmark
+Copyright 2026 The Checkable Law contributors
+
+Licensed under the Apache License, Version 2.0, in LICENSE. LICENSE itself is
+the Apache Software Foundation's licence text, unchanged.
+
+The runner, the scripts, the documentation and the invented texts in
+fixtures/*/input and fixtures/*/not-held were written for this repository. The
+other files are generated from them: Cargo.lock by Cargo, the packages in
+fixtures/*/package and their index files by
+scripts/build-fixtures.sh, the packs by scripts/build-packs.sh, the recording by
+the Checkable Law engine and base/ by the runner. The Sources are invented. They
+are not law and no publisher ever published them. PROVENANCE.md says where each
+kind of file comes from.
+
+The runner builds citations in the shape of the Verified Legal Reference
+Standard (VLRS) 0.1.0-beta.2, and restates as constants four facts of its Annex
+NL: one repository address, and the three gazettes it names as authentic. No
+prose of VLRS is copied. VLRS is drafted by Steddle and licensed under Creative
+Commons Attribution 4.0 International (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Source: https://github.com/checkablelaw/vlrs/blob/8bdc2ca67395da5d8671ddfe921a873255e303de/annexes/nl.md
+(sections 2 and 10)
+
+This software gives no legal advice and no legal verdict.
