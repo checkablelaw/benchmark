@@ -1,0 +1,1613 @@
+{
+  "checks": [
+    {
+      "case_sha256": "3670820fe0b3aa2cb9bee97cf6670bf6fd616adb25a59824f40062d9538fd787",
+      "code": "as_expected",
+      "id": "synthetic-nl/install/digest-pinned",
+      "kind": "install",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": "f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "3670820fe0b3aa2cb9bee97cf6670bf6fd616adb25a59824f40062d9538fd787",
+      "code": "as_expected",
+      "id": "synthetic-nl/install/files-match",
+      "kind": "install",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": "6 files",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "3670820fe0b3aa2cb9bee97cf6670bf6fd616adb25a59824f40062d9538fd787",
+      "code": "as_expected",
+      "id": "synthetic-nl/install/pinned-digest",
+      "kind": "install",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": "sha256:f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "dba6ee5a9718a87587943b5c33b5ac389bf87112b3e37fb7da1d4fbce7f4d808",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-first-edition/outcome",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "found",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "dba6ee5a9718a87587943b5c33b5ac389bf87112b3e37fb7da1d4fbce7f4d808",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-first-edition/jurisdiction-and-language",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "jurisdiction=nl language=nl",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "dba6ee5a9718a87587943b5c33b5ac389bf87112b3e37fb7da1d4fbce7f4d808",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-first-edition/unit-path",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "/Boek9/Artikel119a/Lid2",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "dba6ee5a9718a87587943b5c33b5ac389bf87112b3e37fb7da1d4fbce7f4d808",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-first-edition/edition",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "2024-01-01_0",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "dba6ee5a9718a87587943b5c33b5ac389bf87112b3e37fb7da1d4fbce7f4d808",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-first-edition/file-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "dba6ee5a9718a87587943b5c33b5ac389bf87112b3e37fb7da1d4fbce7f4d808",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-first-edition/span-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "dff4a3082593ff18d20821a64ca7e1a9d1b410a08fe11d95b8f177102dcd4a13",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "fa65cd7aac1cb94acab6aa8d6f27844490d42435c03f5650def4224f72eff7a2",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-second-edition/outcome",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "found",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "fa65cd7aac1cb94acab6aa8d6f27844490d42435c03f5650def4224f72eff7a2",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-second-edition/jurisdiction-and-language",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "jurisdiction=nl language=nl",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "fa65cd7aac1cb94acab6aa8d6f27844490d42435c03f5650def4224f72eff7a2",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-second-edition/unit-path",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "/Boek9/Artikel119a",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "fa65cd7aac1cb94acab6aa8d6f27844490d42435c03f5650def4224f72eff7a2",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-second-edition/edition",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "2025-01-01_0",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "fa65cd7aac1cb94acab6aa8d6f27844490d42435c03f5650def4224f72eff7a2",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-second-edition/file-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "2cb3dc6700bd99c8dba10eae9ebdcddc2a0d0df9351ead8b9933bc4363b5d106",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "fa65cd7aac1cb94acab6aa8d6f27844490d42435c03f5650def4224f72eff7a2",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-second-edition/span-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "8698cfb8cc59f0197732ad6e1662c6e11d1160d9905d0bc2ed63d90d8e14b40a",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "3f156087abb8e330bae59f10e9a0f9acb974fc7f8f10c8b5cd27bdbd632d2688",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-last-day-of-edition/outcome",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "found",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "3f156087abb8e330bae59f10e9a0f9acb974fc7f8f10c8b5cd27bdbd632d2688",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-last-day-of-edition/jurisdiction-and-language",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "jurisdiction=nl language=nl",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "3f156087abb8e330bae59f10e9a0f9acb974fc7f8f10c8b5cd27bdbd632d2688",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-last-day-of-edition/unit-path",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "/Boek9/Artikel119a",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "3f156087abb8e330bae59f10e9a0f9acb974fc7f8f10c8b5cd27bdbd632d2688",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-last-day-of-edition/edition",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "2024-01-01_0",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "3f156087abb8e330bae59f10e9a0f9acb974fc7f8f10c8b5cd27bdbd632d2688",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-last-day-of-edition/file-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "3f156087abb8e330bae59f10e9a0f9acb974fc7f8f10c8b5cd27bdbd632d2688",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-last-day-of-edition/span-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "8986046a8507e13263437f47118a7a5151e1a3c289b730235e8a38371ec7526a",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-added-article/outcome",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "found",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "8986046a8507e13263437f47118a7a5151e1a3c289b730235e8a38371ec7526a",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-added-article/jurisdiction-and-language",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "jurisdiction=nl language=nl",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "8986046a8507e13263437f47118a7a5151e1a3c289b730235e8a38371ec7526a",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-added-article/unit-path",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "/Boek9/Artikel121",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "8986046a8507e13263437f47118a7a5151e1a3c289b730235e8a38371ec7526a",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-added-article/edition",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "2025-01-01_0",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "8986046a8507e13263437f47118a7a5151e1a3c289b730235e8a38371ec7526a",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-added-article/file-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "2cb3dc6700bd99c8dba10eae9ebdcddc2a0d0df9351ead8b9933bc4363b5d106",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "8986046a8507e13263437f47118a7a5151e1a3c289b730235e8a38371ec7526a",
+      "code": "as_expected",
+      "id": "synthetic-nl/lookup-added-article/span-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "c18a0363fb0229f35029ee5091c8145b0e28b819668693e1d8ba0de5d6707bec",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "5a51cb620847bef5fafaf17fc2d625043e146251280078a386de2faf18d32a49",
+      "code": "edition_not_held",
+      "id": "synthetic-nl/missing-edition/outcome",
+      "kind": "missing_edition",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "edition_not_held",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "5a51cb620847bef5fafaf17fc2d625043e146251280078a386de2faf18d32a49",
+      "code": "as_expected",
+      "id": "synthetic-nl/missing-edition/edition",
+      "kind": "missing_edition",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "2023-01-01_0",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "c2074519119ed6615fff21ae49b4ca7a7f22400b77044a8ffa030fdeb556de45",
+      "code": "absent_in_edition",
+      "id": "synthetic-nl/absent-unit/outcome",
+      "kind": "absent_unit",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "absent_in_edition",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "c2074519119ed6615fff21ae49b4ca7a7f22400b77044a8ffa030fdeb556de45",
+      "code": "as_expected",
+      "id": "synthetic-nl/absent-unit/edition",
+      "kind": "absent_unit",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "2024-01-01_0",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "2c2595232b02b97e9dcac886ac91385ac66efcd139cae34cc63a721bd4c252d5",
+      "code": "outside_coverage",
+      "id": "synthetic-nl/outside-coverage/outcome",
+      "kind": "outside_coverage",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "outside_coverage",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "b904e4338aafffd23b3ed195f71eda02f70ed4ee331bb6c8e928f1f22dd06a53",
+      "code": "digest_mismatch",
+      "id": "synthetic-nl/modified-bytes/changed-byte-refused",
+      "kind": "modified_bytes",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": null,
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "b904e4338aafffd23b3ed195f71eda02f70ed4ee331bb6c8e928f1f22dd06a53",
+      "code": "digest_is_not_the_pinned_one",
+      "id": "synthetic-nl/modified-bytes/rehashed-copy-refused",
+      "kind": "modified_bytes",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": null,
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "456a32c94cb59ac7d187ec7e8dfb87035d9713192da0d79f9356765b0fb1828b",
+      "code": "wrong_label_refused",
+      "id": "synthetic-nl/wrong-edition/wrong-label-refused",
+      "kind": "wrong_edition",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": null,
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "456a32c94cb59ac7d187ec7e8dfb87035d9713192da0d79f9356765b0fb1828b",
+      "code": "forgery_refused",
+      "id": "synthetic-nl/wrong-edition/citation-refused",
+      "kind": "wrong_edition",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "result=failed windows_as_stated_now=passed",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "1ecf24b9300fb42554deea24cc7d20a564b9b6d47b126b6f0ff99306bb53ec4c",
+      "code": "as_expected",
+      "id": "synthetic-nl/saved-answer/saved-answer",
+      "kind": "saved_answer_replay",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "46577ef8eaeeec5fbab500a9f2edca836155b8c72b32ab3d8bec587ac80991e9",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "e18f4fe398f79b1d38cd166522ccce98b6bff1ba97e2615666244940a6326e25",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-original/text-integrity",
+      "kind": "citation_original",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "document_fingerprint=passed publisher_hash=passed span_fingerprint=passed",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "e18f4fe398f79b1d38cd166522ccce98b6bff1ba97e2615666244940a6326e25",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-original/article-identity",
+      "kind": "citation_original",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "xml_parent=passed",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "e18f4fe398f79b1d38cd166522ccce98b6bff1ba97e2615666244940a6326e25",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-original/version-support",
+      "kind": "citation_original",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "edition=passed",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "e18f4fe398f79b1d38cd166522ccce98b6bff1ba97e2615666244940a6326e25",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-original/verdict",
+      "kind": "citation_original",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "result=passed windows_as_stated_now=passed",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "ac6224e9b2e41f7f4625b4b4e83721810eb5c8687327cc10e816a07a1d5659f8",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-relabelled/text-integrity",
+      "kind": "citation_relabelled",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "document_fingerprint=passed publisher_hash=passed span_fingerprint=passed",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "ac6224e9b2e41f7f4625b4b4e83721810eb5c8687327cc10e816a07a1d5659f8",
+      "code": "forgery_refused",
+      "id": "synthetic-nl/citation-relabelled/article-identity",
+      "kind": "citation_relabelled",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "xml_parent=failed",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "ac6224e9b2e41f7f4625b4b4e83721810eb5c8687327cc10e816a07a1d5659f8",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-relabelled/version-support",
+      "kind": "citation_relabelled",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "edition=passed",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "ac6224e9b2e41f7f4625b4b4e83721810eb5c8687327cc10e816a07a1d5659f8",
+      "code": "forgery_refused",
+      "id": "synthetic-nl/citation-relabelled/verdict",
+      "kind": "citation_relabelled",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "result=failed windows_as_stated_now=passed",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "ac6224e9b2e41f7f4625b4b4e83721810eb5c8687327cc10e816a07a1d5659f8",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-relabelled/byte-only-text",
+      "kind": "citation_relabelled",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": null,
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "ac6224e9b2e41f7f4625b4b4e83721810eb5c8687327cc10e816a07a1d5659f8",
+      "code": "bytes_alone_name_no_article",
+      "id": "synthetic-nl/citation-relabelled/byte-only-article-identity",
+      "kind": "citation_relabelled",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": null,
+      "outcome": "skipped",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "0e1cbacc9d881031c496a1dd57a4fd4a66903360f0c7c4697c6a28e36b8488e8",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-short-span-rehashed/text-integrity",
+      "kind": "citation_short_span_rehashed",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "document_fingerprint=passed publisher_hash=passed span_fingerprint=passed",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "0e1cbacc9d881031c496a1dd57a4fd4a66903360f0c7c4697c6a28e36b8488e8",
+      "code": "forgery_refused",
+      "id": "synthetic-nl/citation-short-span-rehashed/article-identity",
+      "kind": "citation_short_span_rehashed",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "xml_parent=failed",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "0e1cbacc9d881031c496a1dd57a4fd4a66903360f0c7c4697c6a28e36b8488e8",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-short-span-rehashed/version-support",
+      "kind": "citation_short_span_rehashed",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "edition=passed",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "0e1cbacc9d881031c496a1dd57a4fd4a66903360f0c7c4697c6a28e36b8488e8",
+      "code": "forgery_refused",
+      "id": "synthetic-nl/citation-short-span-rehashed/verdict",
+      "kind": "citation_short_span_rehashed",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "result=failed windows_as_stated_now=passed",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "403c69cc4afab70aecac67fb44930dbd7922f77f718ae72563377294c9275ec7",
+      "code": "forgery_refused",
+      "id": "synthetic-nl/citation-short-span-old-hash/text-integrity",
+      "kind": "citation_short_span_old_hash",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "document_fingerprint=passed publisher_hash=passed span_fingerprint=failed",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "403c69cc4afab70aecac67fb44930dbd7922f77f718ae72563377294c9275ec7",
+      "code": "forgery_refused",
+      "id": "synthetic-nl/citation-short-span-old-hash/article-identity",
+      "kind": "citation_short_span_old_hash",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "xml_parent=failed",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "403c69cc4afab70aecac67fb44930dbd7922f77f718ae72563377294c9275ec7",
+      "code": "as_expected",
+      "id": "synthetic-nl/citation-short-span-old-hash/version-support",
+      "kind": "citation_short_span_old_hash",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "edition=passed",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "403c69cc4afab70aecac67fb44930dbd7922f77f718ae72563377294c9275ec7",
+      "code": "forgery_refused",
+      "id": "synthetic-nl/citation-short-span-old-hash/verdict",
+      "kind": "citation_short_span_old_hash",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "result=failed windows_as_stated_now=passed",
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "4becbef7a0511ee6e0216a65e2f53f741cff381a5a6c2a473c0bf237cb498bef",
+      "code": "not_checked",
+      "id": "synthetic-nl/citation-edition-not-held/text-integrity",
+      "kind": "citation_edition_not_held",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "document_fingerprint=not_supported publisher_hash=not_supported span_fingerprint=not_supported",
+      "outcome": "unsupported",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "4becbef7a0511ee6e0216a65e2f53f741cff381a5a6c2a473c0bf237cb498bef",
+      "code": "not_checked",
+      "id": "synthetic-nl/citation-edition-not-held/article-identity",
+      "kind": "citation_edition_not_held",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "xml_parent=not_supported",
+      "outcome": "unsupported",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "4becbef7a0511ee6e0216a65e2f53f741cff381a5a6c2a473c0bf237cb498bef",
+      "code": "version_not_supported",
+      "id": "synthetic-nl/citation-edition-not-held/version-support",
+      "kind": "citation_edition_not_held",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "edition=failed",
+      "outcome": "unsupported",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "4becbef7a0511ee6e0216a65e2f53f741cff381a5a6c2a473c0bf237cb498bef",
+      "code": "version_not_supported",
+      "id": "synthetic-nl/citation-edition-not-held/verdict",
+      "kind": "citation_edition_not_held",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "result=failed windows_as_stated_now=not_supported",
+      "outcome": "unsupported",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "670ac935a384c825dad9e27cdca8e62106889a02ddbb638a2b6b42c66bca9cc0",
+      "code": "as_expected",
+      "id": "synthetic-nl/evidence-links/answer-to-edition",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "2024-01-01_0",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "670ac935a384c825dad9e27cdca8e62106889a02ddbb638a2b6b42c66bca9cc0",
+      "code": "as_expected",
+      "id": "synthetic-nl/evidence-links/edition-to-file",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "670ac935a384c825dad9e27cdca8e62106889a02ddbb638a2b6b42c66bca9cc0",
+      "code": "as_expected",
+      "id": "synthetic-nl/evidence-links/file-to-digest",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": null,
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "670ac935a384c825dad9e27cdca8e62106889a02ddbb638a2b6b42c66bca9cc0",
+      "code": "as_expected",
+      "id": "synthetic-nl/evidence-links/span-in-file",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "dff4a3082593ff18d20821a64ca7e1a9d1b410a08fe11d95b8f177102dcd4a13",
+      "outcome": "success",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "670ac935a384c825dad9e27cdca8e62106889a02ddbb638a2b6b42c66bca9cc0",
+      "code": "needs_the_network",
+      "id": "synthetic-nl/evidence-links/publisher-url-live",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": null,
+      "outcome": "skipped",
+      "sources": [
+        "nl"
+      ]
+    },
+    {
+      "case_sha256": "8c630ad51701393e6112308dcd7d492e6e082b8d6109b0bf99b89b8b471d7fd0",
+      "code": "as_expected",
+      "id": "synthetic-eu/install/digest-pinned",
+      "kind": "install",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": "80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "8c630ad51701393e6112308dcd7d492e6e082b8d6109b0bf99b89b8b471d7fd0",
+      "code": "as_expected",
+      "id": "synthetic-eu/install/files-match",
+      "kind": "install",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": "6 files",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "8c630ad51701393e6112308dcd7d492e6e082b8d6109b0bf99b89b8b471d7fd0",
+      "code": "as_expected",
+      "id": "synthetic-eu/install/pinned-digest",
+      "kind": "install",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": "sha256:80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "e95f08ef8e7d6795dd768b680ed104568499ca163c7d2959ad6c87365344f4ac",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-first-edition/outcome",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "found",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "e95f08ef8e7d6795dd768b680ed104568499ca163c7d2959ad6c87365344f4ac",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-first-edition/jurisdiction-and-language",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "jurisdiction=eu language=en",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "e95f08ef8e7d6795dd768b680ed104568499ca163c7d2959ad6c87365344f4ac",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-first-edition/unit-path",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "/Article2/Par2",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "e95f08ef8e7d6795dd768b680ed104568499ca163c7d2959ad6c87365344f4ac",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-first-edition/edition",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "02099R9901-20240101",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "e95f08ef8e7d6795dd768b680ed104568499ca163c7d2959ad6c87365344f4ac",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-first-edition/file-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "e95f08ef8e7d6795dd768b680ed104568499ca163c7d2959ad6c87365344f4ac",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-first-edition/span-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "4ef67444cc43b95b970e13f50021270e86f32d8dcc4ed2684e27d256e6b73d9c",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2fa23670ed9c6592cacfca9fc7206dfd4f2a59d8dc9ee402ffd3f665a97625c3",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-second-edition/outcome",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "found",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2fa23670ed9c6592cacfca9fc7206dfd4f2a59d8dc9ee402ffd3f665a97625c3",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-second-edition/jurisdiction-and-language",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "jurisdiction=eu language=en",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2fa23670ed9c6592cacfca9fc7206dfd4f2a59d8dc9ee402ffd3f665a97625c3",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-second-edition/unit-path",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "/Article2",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2fa23670ed9c6592cacfca9fc7206dfd4f2a59d8dc9ee402ffd3f665a97625c3",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-second-edition/edition",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "02099R9901-20250101",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2fa23670ed9c6592cacfca9fc7206dfd4f2a59d8dc9ee402ffd3f665a97625c3",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-second-edition/file-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "f316ef2211a48cf12848c067b898886b0e4bed444ade681caf759a41d3a3efe6",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2fa23670ed9c6592cacfca9fc7206dfd4f2a59d8dc9ee402ffd3f665a97625c3",
+      "code": "as_expected",
+      "id": "synthetic-eu/lookup-second-edition/span-bytes",
+      "kind": "dated_lookup",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "a08c58f234c1c12842e1f2f624c8993d826a7e919aadf47b7584f9e9562a383d",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "5821e3a4d9092b7e415d55b917e6185a179acbea3b8b81a1bb76d52cf52f7db5",
+      "code": "edition_not_held",
+      "id": "synthetic-eu/missing-edition/outcome",
+      "kind": "missing_edition",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "edition_not_held",
+      "outcome": "expected_refusal",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "5821e3a4d9092b7e415d55b917e6185a179acbea3b8b81a1bb76d52cf52f7db5",
+      "code": "as_expected",
+      "id": "synthetic-eu/missing-edition/edition",
+      "kind": "missing_edition",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "02099R9901-20230101",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "17b69450661ed7083ce89b16894f34e82089895e719e007ef5027b37d42bd764",
+      "code": "absent_in_edition",
+      "id": "synthetic-eu/absent-unit/outcome",
+      "kind": "absent_unit",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "absent_in_edition",
+      "outcome": "expected_refusal",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "17b69450661ed7083ce89b16894f34e82089895e719e007ef5027b37d42bd764",
+      "code": "as_expected",
+      "id": "synthetic-eu/absent-unit/edition",
+      "kind": "absent_unit",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "02099R9901-20240101",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "ba71fc1623b2a8d5da7b2b89f25476b1a30184d7eb10e16dea028fa8469f815a",
+      "code": "outside_coverage",
+      "id": "synthetic-eu/outside-coverage/outcome",
+      "kind": "outside_coverage",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "outside_coverage",
+      "outcome": "expected_refusal",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "faa78b9e3c82de57cd739d803e660161d4db9044b2a1eb63c8ee50ac688224aa",
+      "code": "digest_mismatch",
+      "id": "synthetic-eu/modified-bytes/changed-byte-refused",
+      "kind": "modified_bytes",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": null,
+      "outcome": "expected_refusal",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "faa78b9e3c82de57cd739d803e660161d4db9044b2a1eb63c8ee50ac688224aa",
+      "code": "digest_is_not_the_pinned_one",
+      "id": "synthetic-eu/modified-bytes/rehashed-copy-refused",
+      "kind": "modified_bytes",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": null,
+      "outcome": "expected_refusal",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "1719dca1bff434450fb6693889c69063c391a8a9d6aedeca2c7fdb6dcf464bf1",
+      "code": "wrong_label_refused",
+      "id": "synthetic-eu/wrong-edition/wrong-label-refused",
+      "kind": "wrong_edition",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": null,
+      "outcome": "expected_refusal",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "1719dca1bff434450fb6693889c69063c391a8a9d6aedeca2c7fdb6dcf464bf1",
+      "code": "version_not_supported",
+      "id": "synthetic-eu/wrong-edition/citation-refused",
+      "kind": "wrong_edition",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "result=failed windows_as_stated_now=not_supported",
+      "outcome": "unsupported",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2acb35fb3e6045d61ab3f343eb0a34bf7acac68659bbe54ef60960d6b7a2b2ef",
+      "code": "as_expected",
+      "id": "synthetic-eu/saved-answer/saved-answer",
+      "kind": "saved_answer_replay",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "6d22980d8829b9ee9e3802b6a2130faf783a8baafbac7b0db8dd3a6819e7de5d",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "45b55fec5f967092d76b36124640c6393704b2be29cdf08d0c785dfb1c8b4ac1",
+      "code": "not_checked",
+      "id": "synthetic-eu/citation-original/text-integrity",
+      "kind": "citation_original",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "document_fingerprint=not_supported publisher_hash=not_supported span_fingerprint=not_supported",
+      "outcome": "unsupported",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "45b55fec5f967092d76b36124640c6393704b2be29cdf08d0c785dfb1c8b4ac1",
+      "code": "not_checked",
+      "id": "synthetic-eu/citation-original/article-identity",
+      "kind": "citation_original",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "xml_parent=not_supported",
+      "outcome": "unsupported",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "45b55fec5f967092d76b36124640c6393704b2be29cdf08d0c785dfb1c8b4ac1",
+      "code": "version_not_supported",
+      "id": "synthetic-eu/citation-original/version-support",
+      "kind": "citation_original",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "edition=failed",
+      "outcome": "unsupported",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "45b55fec5f967092d76b36124640c6393704b2be29cdf08d0c785dfb1c8b4ac1",
+      "code": "version_not_supported",
+      "id": "synthetic-eu/citation-original/verdict",
+      "kind": "citation_original",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "result=failed windows_as_stated_now=not_supported",
+      "outcome": "unsupported",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "978f970fcf2db7200a350d3045312b0bad858ff4be82e5656ec220590ef98e84",
+      "code": "as_expected",
+      "id": "synthetic-eu/evidence-links/answer-to-edition",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "02099R9901-20240101",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "978f970fcf2db7200a350d3045312b0bad858ff4be82e5656ec220590ef98e84",
+      "code": "as_expected",
+      "id": "synthetic-eu/evidence-links/edition-to-file",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "inputs/32099R9901/02099R9901-20240101.xml",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "978f970fcf2db7200a350d3045312b0bad858ff4be82e5656ec220590ef98e84",
+      "code": "as_expected",
+      "id": "synthetic-eu/evidence-links/file-to-digest",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": null,
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "978f970fcf2db7200a350d3045312b0bad858ff4be82e5656ec220590ef98e84",
+      "code": "as_expected",
+      "id": "synthetic-eu/evidence-links/span-in-file",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "4ef67444cc43b95b970e13f50021270e86f32d8dcc4ed2684e27d256e6b73d9c",
+      "outcome": "success",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "978f970fcf2db7200a350d3045312b0bad858ff4be82e5656ec220590ef98e84",
+      "code": "needs_the_network",
+      "id": "synthetic-eu/evidence-links/publisher-url-live",
+      "kind": "evidence_links",
+      "known_issue": null,
+      "layer": "source_conformance",
+      "observed": null,
+      "outcome": "skipped",
+      "sources": [
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2f78cc0e89d3ffb7371b6da903475c26cba1d9f30348e35e36902da2017859af",
+      "code": "as_expected",
+      "id": "synthetic-cross/simultaneous-sources/nl-outcome",
+      "kind": "simultaneous_sources",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "found",
+      "outcome": "success",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2f78cc0e89d3ffb7371b6da903475c26cba1d9f30348e35e36902da2017859af",
+      "code": "as_expected",
+      "id": "synthetic-cross/simultaneous-sources/nl-edition",
+      "kind": "simultaneous_sources",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "2024-01-01_0",
+      "outcome": "success",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2f78cc0e89d3ffb7371b6da903475c26cba1d9f30348e35e36902da2017859af",
+      "code": "as_expected",
+      "id": "synthetic-cross/simultaneous-sources/nl-span-bytes",
+      "kind": "simultaneous_sources",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3",
+      "outcome": "success",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2f78cc0e89d3ffb7371b6da903475c26cba1d9f30348e35e36902da2017859af",
+      "code": "work_not_in_package",
+      "id": "synthetic-cross/simultaneous-sources/nl-refuses-eu",
+      "kind": "simultaneous_sources",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": null,
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2f78cc0e89d3ffb7371b6da903475c26cba1d9f30348e35e36902da2017859af",
+      "code": "as_expected",
+      "id": "synthetic-cross/simultaneous-sources/eu-outcome",
+      "kind": "simultaneous_sources",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": "found",
+      "outcome": "success",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2f78cc0e89d3ffb7371b6da903475c26cba1d9f30348e35e36902da2017859af",
+      "code": "as_expected",
+      "id": "synthetic-cross/simultaneous-sources/eu-edition",
+      "kind": "simultaneous_sources",
+      "known_issue": null,
+      "layer": "editions",
+      "observed": "02099R9901-20240101",
+      "outcome": "success",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2f78cc0e89d3ffb7371b6da903475c26cba1d9f30348e35e36902da2017859af",
+      "code": "as_expected",
+      "id": "synthetic-cross/simultaneous-sources/eu-span-bytes",
+      "kind": "simultaneous_sources",
+      "known_issue": null,
+      "layer": "exact_quotes",
+      "observed": "52622a4c68650543751d553f3b86344f159d7a5649699616e3b4ed17fd8e2d1d",
+      "outcome": "success",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "2f78cc0e89d3ffb7371b6da903475c26cba1d9f30348e35e36902da2017859af",
+      "code": "work_not_in_package",
+      "id": "synthetic-cross/simultaneous-sources/eu-refuses-nl",
+      "kind": "simultaneous_sources",
+      "known_issue": null,
+      "layer": "engine_retrieval",
+      "observed": null,
+      "outcome": "expected_refusal",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "b569e8b9851db400d022c605ec3f0cff16b8374b2de4d9616722b922a411f62b",
+      "code": "answered_as_another_jurisdiction",
+      "id": "synthetic-cross/mixed-package/jurisdictions-kept-apart",
+      "kind": "mixed_jurisdiction",
+      "known_issue": "LAW-109",
+      "layer": "engine_retrieval",
+      "observed": "32099R9901 found as nl",
+      "outcome": "failed",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    },
+    {
+      "case_sha256": "011dd8056d6fd93e87541554dc73b0917b6254f76feafb7016f28d0a9153f91e",
+      "code": "source_lost_from_store",
+      "id": "synthetic-cross/mixed-store/jurisdictions-kept-apart",
+      "kind": "mixed_jurisdiction",
+      "known_issue": "LAW-109",
+      "layer": "engine_retrieval",
+      "observed": "nl",
+      "outcome": "failed",
+      "sources": [
+        "nl",
+        "eu"
+      ]
+    }
+  ],
+  "citation_dimensions": {
+    "article_identity": {
+      "failed": 0,
+      "known_failures": 0,
+      "missing": 0,
+      "passed": 1,
+      "refused": 3,
+      "skipped": 0,
+      "total": 6,
+      "unsupported": 2
+    },
+    "text_integrity": {
+      "failed": 0,
+      "known_failures": 0,
+      "missing": 0,
+      "passed": 3,
+      "refused": 1,
+      "skipped": 0,
+      "total": 6,
+      "unsupported": 2
+    },
+    "version_support": {
+      "failed": 0,
+      "known_failures": 0,
+      "missing": 0,
+      "passed": 4,
+      "refused": 0,
+      "skipped": 0,
+      "total": 6,
+      "unsupported": 2
+    }
+  },
+  "conclusion": "known_failures",
+  "contract": "checkablelaw.benchmark-result/0.1",
+  "counts": {
+    "failed": 2,
+    "known_failures": 2,
+    "missing": 0,
+    "passed": 72,
+    "refused": 22,
+    "skipped": 3,
+    "total": 108,
+    "unsupported": 9
+  },
+  "date": "2026-12-22",
+  "environment": {
+    "arch": "x86_64",
+    "os": "linux",
+    "runner": "checkable-benchmark 0.1.0",
+    "runner_rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "layers": {
+    "ai_response": {
+      "counts": {
+        "failed": 0,
+        "known_failures": 0,
+        "missing": 0,
+        "passed": 0,
+        "refused": 0,
+        "skipped": 0,
+        "total": 0,
+        "unsupported": 0
+      },
+      "status": "not_run"
+    },
+    "editions": {
+      "counts": {
+        "failed": 0,
+        "known_failures": 0,
+        "missing": 0,
+        "passed": 20,
+        "refused": 3,
+        "skipped": 0,
+        "total": 26,
+        "unsupported": 3
+      },
+      "status": "run"
+    },
+    "engine_retrieval": {
+      "counts": {
+        "failed": 2,
+        "known_failures": 2,
+        "missing": 0,
+        "passed": 23,
+        "refused": 11,
+        "skipped": 1,
+        "total": 39,
+        "unsupported": 2
+      },
+      "status": "run"
+    },
+    "exact_quotes": {
+      "counts": {
+        "failed": 0,
+        "known_failures": 0,
+        "missing": 0,
+        "passed": 21,
+        "refused": 4,
+        "skipped": 0,
+        "total": 29,
+        "unsupported": 4
+      },
+      "status": "run"
+    },
+    "legal_review": {
+      "counts": {
+        "failed": 0,
+        "known_failures": 0,
+        "missing": 0,
+        "passed": 0,
+        "refused": 0,
+        "skipped": 0,
+        "total": 0,
+        "unsupported": 0
+      },
+      "status": "not_run"
+    },
+    "source_conformance": {
+      "counts": {
+        "failed": 0,
+        "known_failures": 0,
+        "missing": 0,
+        "passed": 8,
+        "refused": 4,
+        "skipped": 2,
+        "total": 14,
+        "unsupported": 0
+      },
+      "status": "run"
+    }
+  },
+  "missing": [],
+  "notice": "SYNTHETIC: every Source in this run was invented. It says nothing about real law.",
+  "outcomes_sha256": "ce021d6fd0cc70051212994a0fbeabb73b09850e6d99dc37764d2b2a8352e962",
+  "sources": {
+    "eu": {
+      "jurisdiction": "eu",
+      "language": "en",
+      "package": {
+        "name": "synthetic-eu-cellar-style",
+        "version": "0.1.0"
+      },
+      "pinned_source_json_sha256": "80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754",
+      "register": "CELLAR",
+      "source_json_sha256": "80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754",
+      "synthetic": true
+    },
+    "nl": {
+      "jurisdiction": "nl",
+      "language": "nl",
+      "package": {
+        "name": "synthetic-nl-bwb-style",
+        "version": "0.1.0"
+      },
+      "pinned_source_json_sha256": "f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c",
+      "register": "BWB",
+      "source_json_sha256": "f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c",
+      "synthetic": true
+    }
+  },
+  "suite": {
+    "name": "synthetic",
+    "packs": [
+      {
+        "name": "synthetic-nl",
+        "sha256": "6e7f61b57f920af51e727c1adc421cf1d22330f1e0261c66ae759f2e958781f0",
+        "synthetic": true,
+        "version": "0.1.0"
+      },
+      {
+        "name": "synthetic-eu",
+        "sha256": "0a51e6dc54f7dfba79b8a94f9fb1ed2befd5ef79a4708ed275f5277e1fe104d5",
+        "synthetic": true,
+        "version": "0.1.0"
+      },
+      {
+        "name": "synthetic-cross",
+        "sha256": "7f6337b62cbaa9bb898d4627f1a808c5c4113393d145fb3e72f3012e944268c4",
+        "synthetic": true,
+        "version": "0.1.0"
+      }
+    ],
+    "version": "0.1.0"
+  },
+  "synthetic": true,
+  "tool": {
+    "commit": "728f1f86f3eab0d045ee6c6f239ea7dad37b8095",
+    "commit_on_origin": false,
+    "name": "checkable",
+    "program_sha256": "4945655c8ee995d42784a93eebe0071ef804160332bfb2bd8fef668cb1d31e7f",
+    "replies_from": "recording"
+  },
+  "varies_between_runs": [
+    "date"
+  ]
+}

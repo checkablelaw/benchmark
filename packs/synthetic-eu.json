@@ -1,0 +1,188 @@
+{
+  "contract": "checkablelaw.benchmark-pack/0.1",
+  "name": "synthetic-eu",
+  "version": "0.1.0",
+  "synthetic": true,
+  "notice": "SYNTHETIC: the Sources in this pack were invented for this benchmark. They are not law.",
+  "sources": {
+    "eu": {
+      "package": "../fixtures/synthetic-eu/package",
+      "source_json_sha256": "80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754"
+    }
+  },
+  "cases": [
+    {
+      "id": "install",
+      "kind": "install",
+      "title": "The package installs and its digests agree",
+      "source": "eu"
+    },
+    {
+      "id": "lookup-first-edition",
+      "kind": "dated_lookup",
+      "title": "A paragraph on a day in the first held edition",
+      "source": "eu",
+      "ask": {
+        "work": "32099R9901",
+        "article": "2",
+        "paragraph": "2",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "02099R9901-20240101",
+        "path": "/Article2/Par2",
+        "start": 454,
+        "end": 569,
+        "file_sha256": "618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7",
+        "span_sha256": "4ef67444cc43b95b970e13f50021270e86f32d8dcc4ed2684e27d256e6b73d9c"
+      }
+    },
+    {
+      "id": "lookup-second-edition",
+      "kind": "dated_lookup",
+      "title": "The same article a year later is another edition",
+      "source": "eu",
+      "ask": {
+        "work": "32099R9901",
+        "article": "2",
+        "as_of": "2025-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "02099R9901-20250101",
+        "path": "/Article2",
+        "start": 304,
+        "end": 583,
+        "file_sha256": "f316ef2211a48cf12848c067b898886b0e4bed444ade681caf759a41d3a3efe6",
+        "span_sha256": "a08c58f234c1c12842e1f2f624c8993d826a7e919aadf47b7584f9e9562a383d"
+      }
+    },
+    {
+      "id": "missing-edition",
+      "kind": "missing_edition",
+      "title": "A day whose edition the package lists but does not hold",
+      "source": "eu",
+      "ask": {
+        "work": "32099R9901",
+        "article": "2",
+        "as_of": "2023-05-01"
+      },
+      "expect": {
+        "outcome": "edition_not_held",
+        "edition": "02099R9901-20230101"
+      }
+    },
+    {
+      "id": "absent-unit",
+      "kind": "absent_unit",
+      "title": "An article the first held edition does not have yet",
+      "source": "eu",
+      "ask": {
+        "work": "32099R9901",
+        "article": "3",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "absent_in_edition",
+        "edition": "02099R9901-20240101"
+      }
+    },
+    {
+      "id": "outside-coverage",
+      "kind": "outside_coverage",
+      "title": "A day after the package covers the work",
+      "source": "eu",
+      "ask": {
+        "work": "32099R9901",
+        "article": "2",
+        "as_of": "2026-01-01"
+      },
+      "expect": {
+        "outcome": "outside_coverage"
+      }
+    },
+    {
+      "id": "modified-bytes",
+      "kind": "modified_bytes",
+      "title": "One changed byte in a held file",
+      "source": "eu",
+      "file": "inputs/32099R9901/02099R9901-20240101.xml"
+    },
+    {
+      "id": "wrong-edition",
+      "kind": "wrong_edition",
+      "title": "Correct hashes of the second edition under the first edition label",
+      "source": "eu",
+      "ask": {
+        "work": "32099R9901",
+        "article": "2",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "02099R9901-20240101",
+        "path": "/Article2",
+        "start": 304,
+        "end": 579,
+        "file_sha256": "618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7",
+        "span_sha256": "52622a4c68650543751d553f3b86344f159d7a5649699616e3b4ed17fd8e2d1d"
+      },
+      "other_as_of": "2025-05-01"
+    },
+    {
+      "id": "saved-answer",
+      "kind": "saved_answer_replay",
+      "title": "A saved answer comes back unchanged",
+      "source": "eu",
+      "ask": {
+        "work": "32099R9901",
+        "article": "2",
+        "paragraph": "2",
+        "as_of": "2024-05-01"
+      },
+      "answer_sha256": "6d22980d8829b9ee9e3802b6a2130faf783a8baafbac7b0db8dd3a6819e7de5d"
+    },
+    {
+      "id": "citation-original",
+      "kind": "citation_original",
+      "title": "A citation of invented EU article 2, for which VLRS has no annex",
+      "source": "eu",
+      "ask": {
+        "work": "32099R9901",
+        "article": "2",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "02099R9901-20240101",
+        "path": "/Article2",
+        "start": 304,
+        "end": 579,
+        "file_sha256": "618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7",
+        "span_sha256": "52622a4c68650543751d553f3b86344f159d7a5649699616e3b4ed17fd8e2d1d"
+      }
+    },
+    {
+      "id": "evidence-links",
+      "kind": "evidence_links",
+      "title": "Every link from the answer to its evidence holds",
+      "source": "eu",
+      "ask": {
+        "work": "32099R9901",
+        "article": "2",
+        "paragraph": "2",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "02099R9901-20240101",
+        "path": "/Article2/Par2",
+        "start": 454,
+        "end": 569,
+        "file_sha256": "618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7",
+        "span_sha256": "4ef67444cc43b95b970e13f50021270e86f32d8dcc4ed2684e27d256e6b73d9c"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "contract": "checkablelaw.benchmark-suite/0.1",
+  "name": "synthetic",
+  "version": "0.1.0",
+  "packs": [
+    "packs/synthetic-nl.json",
+    "packs/synthetic-eu.json",
+    "packs/synthetic-cross.json"
+  ]
+}

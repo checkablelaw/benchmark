@@ -1,0 +1,308 @@
+{
+  "contract": "checkablelaw.benchmark-pack/0.1",
+  "name": "synthetic-nl",
+  "version": "0.1.0",
+  "synthetic": true,
+  "notice": "SYNTHETIC: the Sources in this pack were invented for this benchmark. They are not law.",
+  "sources": {
+    "nl": {
+      "package": "../fixtures/synthetic-nl/package",
+      "source_json_sha256": "f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c"
+    }
+  },
+  "cases": [
+    {
+      "id": "install",
+      "kind": "install",
+      "title": "The package installs and its digests agree",
+      "source": "nl"
+    },
+    {
+      "id": "lookup-first-edition",
+      "kind": "dated_lookup",
+      "title": "A paragraph on a day in the first held edition",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "paragraph": "2",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2024-01-01_0",
+        "path": "/Boek9/Artikel119a/Lid2",
+        "start": 546,
+        "end": 651,
+        "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+        "span_sha256": "dff4a3082593ff18d20821a64ca7e1a9d1b410a08fe11d95b8f177102dcd4a13"
+      }
+    },
+    {
+      "id": "lookup-second-edition",
+      "kind": "dated_lookup",
+      "title": "The same article a year later is another edition",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2025-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2025-01-01_0",
+        "path": "/Boek9/Artikel119a",
+        "start": 383,
+        "end": 662,
+        "file_sha256": "2cb3dc6700bd99c8dba10eae9ebdcddc2a0d0df9351ead8b9933bc4363b5d106",
+        "span_sha256": "8698cfb8cc59f0197732ad6e1662c6e11d1160d9905d0bc2ed63d90d8e14b40a"
+      }
+    },
+    {
+      "id": "lookup-last-day-of-edition",
+      "kind": "dated_lookup",
+      "title": "The last day of the first held edition",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2024-12-31"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2024-01-01_0",
+        "path": "/Boek9/Artikel119a",
+        "start": 383,
+        "end": 661,
+        "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+        "span_sha256": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3"
+      }
+    },
+    {
+      "id": "lookup-added-article",
+      "kind": "dated_lookup",
+      "title": "An article only the second edition has",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "121",
+        "as_of": "2025-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2025-01-01_0",
+        "path": "/Boek9/Artikel121",
+        "start": 802,
+        "end": 921,
+        "file_sha256": "2cb3dc6700bd99c8dba10eae9ebdcddc2a0d0df9351ead8b9933bc4363b5d106",
+        "span_sha256": "c18a0363fb0229f35029ee5091c8145b0e28b819668693e1d8ba0de5d6707bec"
+      }
+    },
+    {
+      "id": "missing-edition",
+      "kind": "missing_edition",
+      "title": "A day whose edition the package lists but does not hold",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2023-05-01"
+      },
+      "expect": {
+        "outcome": "edition_not_held",
+        "edition": "2023-01-01_0"
+      }
+    },
+    {
+      "id": "absent-unit",
+      "kind": "absent_unit",
+      "title": "An article the first held edition does not have yet",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "121",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "absent_in_edition",
+        "edition": "2024-01-01_0"
+      }
+    },
+    {
+      "id": "outside-coverage",
+      "kind": "outside_coverage",
+      "title": "A day before the package covers the work",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2022-12-31"
+      },
+      "expect": {
+        "outcome": "outside_coverage"
+      }
+    },
+    {
+      "id": "modified-bytes",
+      "kind": "modified_bytes",
+      "title": "One changed byte in a held file",
+      "source": "nl",
+      "file": "inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml"
+    },
+    {
+      "id": "wrong-edition",
+      "kind": "wrong_edition",
+      "title": "Correct hashes of the second edition under the first edition label",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2024-01-01_0",
+        "path": "/Boek9/Artikel119a",
+        "start": 383,
+        "end": 661,
+        "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+        "span_sha256": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3"
+      },
+      "other_as_of": "2025-05-01"
+    },
+    {
+      "id": "saved-answer",
+      "kind": "saved_answer_replay",
+      "title": "A saved answer comes back unchanged",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "paragraph": "2",
+        "as_of": "2024-05-01"
+      },
+      "answer_sha256": "46577ef8eaeeec5fbab500a9f2edca836155b8c72b32ab3d8bec587ac80991e9"
+    },
+    {
+      "id": "citation-original",
+      "kind": "citation_original",
+      "title": "The citation of invented article 119a",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2024-01-01_0",
+        "path": "/Boek9/Artikel119a",
+        "start": 383,
+        "end": 661,
+        "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+        "span_sha256": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3"
+      }
+    },
+    {
+      "id": "citation-relabelled",
+      "kind": "citation_relabelled",
+      "title": "The same bytes and hashes, labelled article 120",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2024-01-01_0",
+        "path": "/Boek9/Artikel119a",
+        "start": 383,
+        "end": 661,
+        "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+        "span_sha256": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3"
+      },
+      "relabel_as": "120"
+    },
+    {
+      "id": "citation-short-span-rehashed",
+      "kind": "citation_short_span_rehashed",
+      "title": "A span one byte shorter with its own hash",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2024-01-01_0",
+        "path": "/Boek9/Artikel119a",
+        "start": 383,
+        "end": 661,
+        "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+        "span_sha256": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3"
+      }
+    },
+    {
+      "id": "citation-short-span-old-hash",
+      "kind": "citation_short_span_old_hash",
+      "title": "A span one byte shorter with the old hash",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2024-01-01_0",
+        "path": "/Boek9/Artikel119a",
+        "start": 383,
+        "end": 661,
+        "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+        "span_sha256": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3"
+      }
+    },
+    {
+      "id": "citation-edition-not-held",
+      "kind": "citation_edition_not_held",
+      "title": "A true citation of an edition the package does not hold",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "as_of": "2023-05-01"
+      },
+      "cited": {
+        "edition": "2023-01-01_0",
+        "start": 383,
+        "end": 660,
+        "file_sha256": "9781deb4f6532672cccf4e95057a4ecbd8759c38bbf47d4bd065c130e86e9eb2",
+        "publisher_sha512": "72852ffd1d160e07c5528465143d887060bde8df27d1fb80466fa475a933f5d1040b4716cc0098d8f6a44facd1af6a1d58f32e835a92e6261c0339bc116c12e8",
+        "span_sha256": "95d1a2c5b83295664f9ca2d0de87eb76374dceca36088d7ad799e7e509c3f82a"
+      }
+    },
+    {
+      "id": "evidence-links",
+      "kind": "evidence_links",
+      "title": "Every link from the answer to its evidence holds",
+      "source": "nl",
+      "ask": {
+        "work": "BWBR9999701",
+        "article": "119a",
+        "paragraph": "2",
+        "as_of": "2024-05-01"
+      },
+      "expect": {
+        "outcome": "found",
+        "edition": "2024-01-01_0",
+        "path": "/Boek9/Artikel119a/Lid2",
+        "start": 546,
+        "end": 651,
+        "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+        "span_sha256": "dff4a3082593ff18d20821a64ca7e1a9d1b410a08fe11d95b8f177102dcd4a13"
+      }
+    }
+  ]
+}

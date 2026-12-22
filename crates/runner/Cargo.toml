@@ -1,0 +1,8 @@
+[package]
+name = "checkable-benchmark"
+description = "Runs versioned, offline evidence cases against an implementation of the Checkable Law Source contract."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true

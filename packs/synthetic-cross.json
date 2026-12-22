@@ -1,0 +1,156 @@
+{
+  "contract": "checkablelaw.benchmark-pack/0.1",
+  "name": "synthetic-cross",
+  "version": "0.1.0",
+  "synthetic": true,
+  "notice": "SYNTHETIC: the Sources in this pack were invented for this benchmark. They are not law.",
+  "sources": {
+    "nl": {
+      "package": "../fixtures/synthetic-nl/package",
+      "source_json_sha256": "f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c"
+    },
+    "eu": {
+      "package": "../fixtures/synthetic-eu/package",
+      "source_json_sha256": "80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754"
+    }
+  },
+  "cases": [
+    {
+      "id": "simultaneous-sources",
+      "kind": "simultaneous_sources",
+      "title": "Two Sources in stores of their own answer side by side",
+      "questions": [
+        {
+          "source": "nl",
+          "ask": {
+            "work": "BWBR9999701",
+            "article": "119a",
+            "as_of": "2024-05-01"
+          },
+          "expect": {
+            "outcome": "found",
+            "edition": "2024-01-01_0",
+            "path": "/Boek9/Artikel119a",
+            "start": 383,
+            "end": 661,
+            "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+            "span_sha256": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3"
+          }
+        },
+        {
+          "source": "eu",
+          "ask": {
+            "work": "32099R9901",
+            "article": "2",
+            "as_of": "2024-05-01"
+          },
+          "expect": {
+            "outcome": "found",
+            "edition": "02099R9901-20240101",
+            "path": "/Article2",
+            "start": 304,
+            "end": 579,
+            "file_sha256": "618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7",
+            "span_sha256": "52622a4c68650543751d553f3b86344f159d7a5649699616e3b4ed17fd8e2d1d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixed-package",
+      "kind": "mixed_jurisdiction",
+      "title": "Both Sources merged into one Dutch package",
+      "into": "package",
+      "questions": [
+        {
+          "source": "nl",
+          "ask": {
+            "work": "BWBR9999701",
+            "article": "119a",
+            "as_of": "2024-05-01"
+          },
+          "expect": {
+            "outcome": "found",
+            "edition": "2024-01-01_0",
+            "path": "/Boek9/Artikel119a",
+            "start": 383,
+            "end": 661,
+            "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+            "span_sha256": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3"
+          }
+        },
+        {
+          "source": "eu",
+          "ask": {
+            "work": "32099R9901",
+            "article": "2",
+            "as_of": "2024-05-01"
+          },
+          "expect": {
+            "outcome": "found",
+            "edition": "02099R9901-20240101",
+            "path": "/Article2",
+            "start": 304,
+            "end": 579,
+            "file_sha256": "618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7",
+            "span_sha256": "52622a4c68650543751d553f3b86344f159d7a5649699616e3b4ed17fd8e2d1d"
+          }
+        }
+      ],
+      "known_issues": [
+        {
+          "id": "LAW-109",
+          "code": "answered_as_another_jurisdiction"
+        }
+      ]
+    },
+    {
+      "id": "mixed-store",
+      "kind": "mixed_jurisdiction",
+      "title": "Both Sources installed into one store",
+      "into": "store",
+      "questions": [
+        {
+          "source": "nl",
+          "ask": {
+            "work": "BWBR9999701",
+            "article": "119a",
+            "as_of": "2024-05-01"
+          },
+          "expect": {
+            "outcome": "found",
+            "edition": "2024-01-01_0",
+            "path": "/Boek9/Artikel119a",
+            "start": 383,
+            "end": 661,
+            "file_sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf",
+            "span_sha256": "442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3"
+          }
+        },
+        {
+          "source": "eu",
+          "ask": {
+            "work": "32099R9901",
+            "article": "2",
+            "as_of": "2024-05-01"
+          },
+          "expect": {
+            "outcome": "found",
+            "edition": "02099R9901-20240101",
+            "path": "/Article2",
+            "start": 304,
+            "end": 579,
+            "file_sha256": "618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7",
+            "span_sha256": "52622a4c68650543751d553f3b86344f159d7a5649699616e3b4ed17fd8e2d1d"
+          }
+        }
+      ],
+      "known_issues": [
+        {
+          "id": "LAW-109",
+          "code": "source_lost_from_store"
+        }
+      ]
+    }
+  ]
+}

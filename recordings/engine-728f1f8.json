@@ -1,0 +1,1105 @@
+{
+  "contract": "checkablelaw.benchmark-recording/0.1",
+  "notice": "SYNTHETIC: replies about invented Sources. They are not law.",
+  "replies": {
+    "{\"operation\":\"install\",\"request\":null,\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "generation": "18e8035c4561afd1b1e16f07d3c1829fedf81cee7fbfce071e8e91f3708ff9dc",
+        "pinned_manifest": "sha256:80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"install\",\"request\":null,\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754+changed-byte:inputs/32099R9901/02099R9901-20240101.xml\"}": {
+      "code": "digest_mismatch",
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "detail": "",
+      "outcome": "refused"
+    },
+    "{\"operation\":\"install\",\"request\":null,\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754+rehashed:inputs/32099R9901/02099R9901-20240101.xml\"}": {
+      "answer": {
+        "generation": "7d20eaf54868d1006d130c6df95a1b6c3168214ad5948ea7827e2cbd534bfdf8",
+        "pinned_manifest": "sha256:77d110d1a5cc0bff3b5e0b0d48915accca3d1dcfd61d19e8db37728c0b397132"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"install\",\"request\":null,\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "generation": "e355cb36318e28f3f03542f9c5a72faf3d13f842fc380a114c7f665d26228fbe",
+        "pinned_manifest": "sha256:f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"install\",\"request\":null,\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c+changed-byte:inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml\"}": {
+      "code": "digest_mismatch",
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "detail": "",
+      "outcome": "refused"
+    },
+    "{\"operation\":\"install\",\"request\":null,\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c+rehashed:inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml\"}": {
+      "answer": {
+        "generation": "18d6b2357a2d7b139d8a6a7a13f39d8a80e3faaed1986525b4f6250cc5b7b4b9",
+        "pinned_manifest": "sha256:8d5ba6d41c6cb153962515c5f384459defd94ad3412f15f5df3f178c75736e3b"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"install\",\"request\":null,\"scope\":\"one-package(nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c,eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754)\"}": {
+      "answer": {
+        "generation": "616fedce62e0116d3f56e0419bc22dcb8259d8e435749354c61ffbabf3f8b95a",
+        "pinned_manifest": "sha256:912b79ac7eb6762650cd59cb3e1205a5e400732eb6f2410c19f97327ce1d1fdd"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"install\",\"request\":null,\"scope\":\"one-store(nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c)\"}": {
+      "answer": {
+        "generation": "e355cb36318e28f3f03542f9c5a72faf3d13f842fc380a114c7f665d26228fbe",
+        "pinned_manifest": "sha256:f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"install\",\"request\":null,\"scope\":\"one-store(nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c,eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754)\"}": {
+      "answer": {
+        "generation": "18e8035c4561afd1b1e16f07d3c1829fedf81cee7fbfce071e8e91f3708ff9dc",
+        "pinned_manifest": "sha256:80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2022-12-31\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"119a\"},\"work\":\"BWBR9999701\"},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "as_of": "2022-12-31",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "jurisdiction": "nl",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "as_of_outside_coverage",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "nl",
+        "outcome": "outside_coverage",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "reason": "as_of_outside_package_coverage_and_no_later_edition_is_substituted",
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2023-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"eu\",\"provision\":{\"article\":\"2\"},\"work\":\"32099R9901\"},\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "as_of": "2023-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "02099R9901-20230101",
+          "held": false,
+          "in_force": {
+            "from": "2023-01-01",
+            "until": "2023-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2023-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2023-01-01"
+          }
+        },
+        "jurisdiction": "eu",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "en",
+        "outcome": "edition_not_held",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "reason": "edition_file_not_in_package_so_presence_of_the_provision_is_unknown",
+        "work": "32099R9901"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2023-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"119a\"},\"work\":\"BWBR9999701\"},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "as_of": "2023-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "2023-01-01_0",
+          "held": false,
+          "in_force": {
+            "from": "2023-01-01",
+            "until": "2023-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2023-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2023-01-01"
+          }
+        },
+        "jurisdiction": "nl",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "nl",
+        "outcome": "edition_not_held",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "reason": "edition_file_not_in_package_so_presence_of_the_provision_is_unknown",
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"eu\",\"provision\":{\"article\":\"119a\"},\"work\":\"BWBR9999701\"},\"scope\":\"one-package(nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c,eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754)\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "jurisdiction": "eu",
+        "outcome": "work_not_in_package",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"eu\",\"provision\":{\"article\":\"119a\"},\"work\":\"BWBR9999701\"},\"scope\":\"one-store(nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c,eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754)\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "jurisdiction": "eu",
+        "outcome": "work_not_in_package",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"eu\",\"provision\":{\"article\":\"2\",\"paragraph\":\"2\"},\"work\":\"32099R9901\"},\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "02099R9901-20240101",
+          "held": true,
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2024-01-01"
+          }
+        },
+        "jurisdiction": "eu",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "en",
+        "outcome": "found",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "provision": {
+          "article": "2",
+          "file": "inputs/32099R9901/02099R9901-20240101.xml",
+          "paragraph": "2",
+          "parents": [
+            "Article2"
+          ],
+          "path": "/Article2/Par2",
+          "repealed": false,
+          "span": {
+            "end": 569,
+            "start": 454
+          }
+        },
+        "work": "32099R9901"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"eu\",\"provision\":{\"article\":\"2\"},\"work\":\"32099R9901\"},\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "02099R9901-20240101",
+          "held": true,
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2024-01-01"
+          }
+        },
+        "jurisdiction": "eu",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "en",
+        "outcome": "found",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "provision": {
+          "article": "2",
+          "file": "inputs/32099R9901/02099R9901-20240101.xml",
+          "parents": [],
+          "path": "/Article2",
+          "repealed": false,
+          "span": {
+            "end": 579,
+            "start": 304
+          }
+        },
+        "work": "32099R9901"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"eu\",\"provision\":{\"article\":\"2\"},\"work\":\"32099R9901\"},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "jurisdiction": "eu",
+        "outcome": "work_not_in_package",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "work": "32099R9901"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"eu\",\"provision\":{\"article\":\"3\"},\"work\":\"32099R9901\"},\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "02099R9901-20240101",
+          "held": true,
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2024-01-01"
+          }
+        },
+        "jurisdiction": "eu",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "en",
+        "outcome": "absent_in_edition",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "reason": "held_edition_has_complete_unit_index_without_this_provision",
+        "work": "32099R9901"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"119a\",\"paragraph\":\"2\"},\"work\":\"BWBR9999701\"},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "2024-01-01_0",
+          "held": true,
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2024-01-01"
+          }
+        },
+        "jurisdiction": "nl",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "nl",
+        "outcome": "found",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "provision": {
+          "article": "119a",
+          "file": "inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml",
+          "paragraph": "2",
+          "parents": [
+            "Boek9",
+            "Artikel119a"
+          ],
+          "path": "/Boek9/Artikel119a/Lid2",
+          "repealed": false,
+          "span": {
+            "end": 651,
+            "start": 546
+          }
+        },
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"119a\"},\"work\":\"BWBR9999701\"},\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "jurisdiction": "nl",
+        "outcome": "work_not_in_package",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"119a\"},\"work\":\"BWBR9999701\"},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "2024-01-01_0",
+          "held": true,
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2024-01-01"
+          }
+        },
+        "jurisdiction": "nl",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "nl",
+        "outcome": "found",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "provision": {
+          "article": "119a",
+          "file": "inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml",
+          "parents": [
+            "Boek9"
+          ],
+          "path": "/Boek9/Artikel119a",
+          "repealed": false,
+          "span": {
+            "end": 661,
+            "start": 383
+          }
+        },
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"119a\"},\"work\":\"BWBR9999701\"},\"scope\":\"one-store(nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c,eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754)\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "jurisdiction": "nl",
+        "outcome": "work_not_in_package",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"121\"},\"work\":\"BWBR9999701\"},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "2024-01-01_0",
+          "held": true,
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2024-01-01"
+          }
+        },
+        "jurisdiction": "nl",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "nl",
+        "outcome": "absent_in_edition",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "reason": "held_edition_has_complete_unit_index_without_this_provision",
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"2\"},\"work\":\"32099R9901\"},\"scope\":\"one-package(nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c,eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754)\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "02099R9901-20240101",
+          "held": true,
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2024-01-01"
+          }
+        },
+        "jurisdiction": "nl",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "nl",
+        "outcome": "found",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "provision": {
+          "article": "2",
+          "file": "inputs/32099R9901/02099R9901-20240101.xml",
+          "parents": [],
+          "path": "/Article2",
+          "repealed": false,
+          "span": {
+            "end": 579,
+            "start": 304
+          }
+        },
+        "work": "32099R9901"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"2\"},\"work\":\"32099R9901\"},\"scope\":\"one-store(nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c,eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754)\"}": {
+      "answer": {
+        "as_of": "2024-05-01",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "jurisdiction": "nl",
+        "outcome": "work_not_in_package",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "work": "32099R9901"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2024-12-31\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"119a\"},\"work\":\"BWBR9999701\"},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "as_of": "2024-12-31",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "2024-01-01_0",
+          "held": true,
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2024-01-01"
+          }
+        },
+        "jurisdiction": "nl",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "nl",
+        "outcome": "found",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "provision": {
+          "article": "119a",
+          "file": "inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml",
+          "parents": [
+            "Boek9"
+          ],
+          "path": "/Boek9/Artikel119a",
+          "repealed": false,
+          "span": {
+            "end": 661,
+            "start": 383
+          }
+        },
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2025-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"eu\",\"provision\":{\"article\":\"2\"},\"work\":\"32099R9901\"},\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "as_of": "2025-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "02099R9901-20250101",
+          "held": true,
+          "in_force": {
+            "from": "2025-01-01",
+            "until": "2025-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2025-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2025-01-01"
+          }
+        },
+        "jurisdiction": "eu",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "en",
+        "outcome": "found",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "provision": {
+          "article": "2",
+          "file": "inputs/32099R9901/02099R9901-20250101.xml",
+          "parents": [],
+          "path": "/Article2",
+          "repealed": false,
+          "span": {
+            "end": 583,
+            "start": 304
+          }
+        },
+        "work": "32099R9901"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2025-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"119a\"},\"work\":\"BWBR9999701\"},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "as_of": "2025-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "2025-01-01_0",
+          "held": true,
+          "in_force": {
+            "from": "2025-01-01",
+            "until": "2025-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2025-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2025-01-01"
+          }
+        },
+        "jurisdiction": "nl",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "nl",
+        "outcome": "found",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "provision": {
+          "article": "119a",
+          "file": "inputs/BWBR9999701/BWBR9999701_2025-01-01_0.xml",
+          "parents": [
+            "Boek9"
+          ],
+          "path": "/Boek9/Artikel119a",
+          "repealed": false,
+          "span": {
+            "end": 662,
+            "start": 383
+          }
+        },
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2025-05-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"nl\",\"provision\":{\"article\":\"121\"},\"work\":\"BWBR9999701\"},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "as_of": "2025-05-01",
+        "basis": "in_force_on_as_of_and_shown_on_as_known_on",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "edition": {
+          "edition": "2025-01-01_0",
+          "held": true,
+          "in_force": {
+            "from": "2025-01-01",
+            "until": "2025-12-31"
+          },
+          "publication_status": "consolidation",
+          "registered_at": "2025-01-01T07:00:00+01:00",
+          "shown": {
+            "from": "2025-01-01"
+          }
+        },
+        "jurisdiction": "nl",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "no_register_live_from",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "nl",
+        "outcome": "found",
+        "pinned_manifest": "synthetic-nl-bwb-style@0.1.0",
+        "provision": {
+          "article": "121",
+          "file": "inputs/BWBR9999701/BWBR9999701_2025-01-01_0.xml",
+          "parents": [
+            "Boek9"
+          ],
+          "path": "/Boek9/Artikel121",
+          "repealed": false,
+          "span": {
+            "end": 921,
+            "start": 802
+          }
+        },
+        "work": "BWBR9999701"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"lookup\",\"request\":{\"as_of\":\"2026-01-01\",\"contract\":\"checkablelaw.lookup-request/0.1\",\"jurisdiction\":\"eu\",\"provision\":{\"article\":\"2\"},\"work\":\"32099R9901\"},\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "as_of": "2026-01-01",
+        "contract": "checkablelaw.lookup-response/0.1",
+        "coverage": {
+          "from": "2023-01-01",
+          "until": "2025-12-31"
+        },
+        "jurisdiction": "eu",
+        "knowledge": {
+          "as_known_on": "2026-12-01T04:00:00+01:00",
+          "availability_basis": "as_of_outside_coverage",
+          "historical_availability": "unknown",
+          "origin": "pinned_publisher_manifest_generated_at",
+          "time_zone": "Europe/Amsterdam"
+        },
+        "language": "en",
+        "outcome": "outside_coverage",
+        "pinned_manifest": "synthetic-eu-cellar-style@0.1.0",
+        "reason": "as_of_outside_package_coverage_and_no_later_edition_is_substituted",
+        "work": "32099R9901"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"verify-citation\",\"request\":{\"as_known_on\":\"2026-12-01\",\"as_of\":\"2023-05-01\",\"basis\":\"mechanical\",\"caveats\":[{\"kind\":\"windows_as_stated_now\",\"manifest_read_on\":\"2026-12-02\"},{\"authentic_in\":[\"Staatsblad\",\"Staatscourant\",\"Tractatenblad\"],\"kind\":\"not_authentic\"}],\"fingerprint\":\"sha256:9781deb4f6532672cccf4e95057a4ecbd8759c38bbf47d4bd065c130e86e9eb2\",\"in_force\":{\"from\":\"2023-01-01\",\"until\":\"2023-12-31\"},\"jurisdiction\":\"nl\",\"publisher_hash\":{\"algorithm\":\"sha512\",\"value\":\"72852ffd1d160e07c5528465143d887060bde8df27d1fb80466fa475a933f5d1040b4716cc0098d8f6a44facd1af6a1d58f32e835a92e6261c0339bc116c12e8\"},\"publisher_url\":\"https://repository.officiele-overheidspublicaties.nl/bwb/BWBR9999701/2023-01-01_0/xml/BWBR9999701_2023-01-01_0.xml\",\"register\":\"bwb\",\"regulation\":\"BWBR9999701\",\"rendition\":\"2023-01-01_0\",\"shown\":{\"from\":\"2023-01-01\"},\"span\":{\"end\":660,\"fingerprint\":\"sha256:95d1a2c5b83295664f9ca2d0de87eb76374dceca36088d7ad799e7e509c3f82a\",\"start\":383},\"unit\":{\"kind\":\"artikel\",\"number\":\"119a\"}},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "checks": [
+          {
+            "check": "edition",
+            "detail": "a lookup for 2023-05-01 as known on 2026-12-01 answers edition_not_held, so it can't cite 2023-01-01_0",
+            "status": "failed"
+          },
+          {
+            "check": "document_fingerprint",
+            "detail": "the edition check failed, so no held file is credited",
+            "status": "not_supported"
+          },
+          {
+            "check": "publisher_hash",
+            "detail": "a lookup for 2023-05-01 as known on 2026-12-01 answers edition_not_held, so it can't cite 2023-01-01_0",
+            "status": "not_supported"
+          },
+          {
+            "check": "span_fingerprint",
+            "detail": "the edition check failed, so no held file is credited",
+            "status": "not_supported"
+          },
+          {
+            "check": "xml_parent",
+            "detail": "the edition check failed, so no held file is credited",
+            "status": "not_supported"
+          },
+          {
+            "check": "windows_as_stated_now",
+            "detail": "a lookup for 2023-05-01 as known on 2026-12-01 answers edition_not_held, so it can't cite 2023-01-01_0",
+            "status": "not_supported"
+          }
+        ],
+        "result": "failed"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"verify-citation\",\"request\":{\"as_known_on\":\"2026-12-01\",\"as_of\":\"2024-05-01\",\"basis\":\"mechanical\",\"caveats\":[{\"kind\":\"windows_as_stated_now\",\"manifest_read_on\":\"2026-12-02\"},{\"authentic_in\":[\"Staatsblad\",\"Staatscourant\",\"Tractatenblad\"],\"kind\":\"not_authentic\"}],\"fingerprint\":\"sha256:233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf\",\"in_force\":{\"from\":\"2024-01-01\",\"until\":\"2024-12-31\"},\"jurisdiction\":\"nl\",\"publisher_hash\":{\"algorithm\":\"sha512\",\"value\":\"408383b3ee0e96ea82fcd9b83da0e5ff1244548eb00c4ff52cfe50c6080b5fa96f8aa9a4e8a378d7d62c8c6aa257df7c64901e512ab570f973fb24745ec9e11c\"},\"publisher_url\":\"https://repository.officiele-overheidspublicaties.nl/bwb/BWBR9999701/2024-01-01_0/xml/BWBR9999701_2024-01-01_0.xml\",\"register\":\"bwb\",\"regulation\":\"BWBR9999701\",\"rendition\":\"2024-01-01_0\",\"shown\":{\"from\":\"2024-01-01\"},\"span\":{\"end\":660,\"fingerprint\":\"sha256:442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3\",\"start\":383},\"unit\":{\"kind\":\"artikel\",\"number\":\"119a\"}},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "checks": [
+          {
+            "check": "edition",
+            "status": "passed"
+          },
+          {
+            "check": "document_fingerprint",
+            "status": "passed"
+          },
+          {
+            "check": "publisher_hash",
+            "status": "passed"
+          },
+          {
+            "check": "span_fingerprint",
+            "detail": "the bytes at the span are not the span's fingerprint",
+            "status": "failed"
+          },
+          {
+            "check": "xml_parent",
+            "detail": "the span is not one whole artikel or lid element",
+            "status": "failed"
+          },
+          {
+            "check": "windows_as_stated_now",
+            "status": "passed"
+          }
+        ],
+        "result": "failed"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"verify-citation\",\"request\":{\"as_known_on\":\"2026-12-01\",\"as_of\":\"2024-05-01\",\"basis\":\"mechanical\",\"caveats\":[{\"kind\":\"windows_as_stated_now\",\"manifest_read_on\":\"2026-12-02\"},{\"authentic_in\":[\"Staatsblad\",\"Staatscourant\",\"Tractatenblad\"],\"kind\":\"not_authentic\"}],\"fingerprint\":\"sha256:233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf\",\"in_force\":{\"from\":\"2024-01-01\",\"until\":\"2024-12-31\"},\"jurisdiction\":\"nl\",\"publisher_hash\":{\"algorithm\":\"sha512\",\"value\":\"408383b3ee0e96ea82fcd9b83da0e5ff1244548eb00c4ff52cfe50c6080b5fa96f8aa9a4e8a378d7d62c8c6aa257df7c64901e512ab570f973fb24745ec9e11c\"},\"publisher_url\":\"https://repository.officiele-overheidspublicaties.nl/bwb/BWBR9999701/2024-01-01_0/xml/BWBR9999701_2024-01-01_0.xml\",\"register\":\"bwb\",\"regulation\":\"BWBR9999701\",\"rendition\":\"2024-01-01_0\",\"shown\":{\"from\":\"2024-01-01\"},\"span\":{\"end\":660,\"fingerprint\":\"sha256:4e96e4d2d0db36b0b75f99a7f64a8172ebbbc05d6ca8d1f45f1d01b8d4dcd763\",\"start\":383},\"unit\":{\"kind\":\"artikel\",\"number\":\"119a\"}},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "checks": [
+          {
+            "check": "edition",
+            "status": "passed"
+          },
+          {
+            "check": "document_fingerprint",
+            "status": "passed"
+          },
+          {
+            "check": "publisher_hash",
+            "status": "passed"
+          },
+          {
+            "check": "span_fingerprint",
+            "status": "passed"
+          },
+          {
+            "check": "xml_parent",
+            "detail": "the span is not one whole artikel or lid element",
+            "status": "failed"
+          },
+          {
+            "check": "windows_as_stated_now",
+            "status": "passed"
+          }
+        ],
+        "result": "failed"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"verify-citation\",\"request\":{\"as_known_on\":\"2026-12-01\",\"as_of\":\"2024-05-01\",\"basis\":\"mechanical\",\"caveats\":[{\"kind\":\"windows_as_stated_now\",\"manifest_read_on\":\"2026-12-02\"},{\"authentic_in\":[\"Staatsblad\",\"Staatscourant\",\"Tractatenblad\"],\"kind\":\"not_authentic\"}],\"fingerprint\":\"sha256:233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf\",\"in_force\":{\"from\":\"2024-01-01\",\"until\":\"2024-12-31\"},\"jurisdiction\":\"nl\",\"publisher_hash\":{\"algorithm\":\"sha512\",\"value\":\"408383b3ee0e96ea82fcd9b83da0e5ff1244548eb00c4ff52cfe50c6080b5fa96f8aa9a4e8a378d7d62c8c6aa257df7c64901e512ab570f973fb24745ec9e11c\"},\"publisher_url\":\"https://repository.officiele-overheidspublicaties.nl/bwb/BWBR9999701/2024-01-01_0/xml/BWBR9999701_2024-01-01_0.xml\",\"register\":\"bwb\",\"regulation\":\"BWBR9999701\",\"rendition\":\"2024-01-01_0\",\"shown\":{\"from\":\"2024-01-01\"},\"span\":{\"end\":661,\"fingerprint\":\"sha256:442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3\",\"start\":383},\"unit\":{\"kind\":\"artikel\",\"number\":\"119a\"}},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "checks": [
+          {
+            "check": "edition",
+            "status": "passed"
+          },
+          {
+            "check": "document_fingerprint",
+            "status": "passed"
+          },
+          {
+            "check": "publisher_hash",
+            "status": "passed"
+          },
+          {
+            "check": "span_fingerprint",
+            "status": "passed"
+          },
+          {
+            "check": "xml_parent",
+            "status": "passed"
+          },
+          {
+            "check": "windows_as_stated_now",
+            "status": "passed"
+          }
+        ],
+        "result": "passed"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"verify-citation\",\"request\":{\"as_known_on\":\"2026-12-01\",\"as_of\":\"2024-05-01\",\"basis\":\"mechanical\",\"caveats\":[{\"kind\":\"windows_as_stated_now\",\"manifest_read_on\":\"2026-12-02\"},{\"authentic_in\":[\"Staatsblad\",\"Staatscourant\",\"Tractatenblad\"],\"kind\":\"not_authentic\"}],\"fingerprint\":\"sha256:233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf\",\"in_force\":{\"from\":\"2024-01-01\",\"until\":\"2024-12-31\"},\"jurisdiction\":\"nl\",\"publisher_hash\":{\"algorithm\":\"sha512\",\"value\":\"408383b3ee0e96ea82fcd9b83da0e5ff1244548eb00c4ff52cfe50c6080b5fa96f8aa9a4e8a378d7d62c8c6aa257df7c64901e512ab570f973fb24745ec9e11c\"},\"publisher_url\":\"https://repository.officiele-overheidspublicaties.nl/bwb/BWBR9999701/2024-01-01_0/xml/BWBR9999701_2024-01-01_0.xml\",\"register\":\"bwb\",\"regulation\":\"BWBR9999701\",\"rendition\":\"2024-01-01_0\",\"shown\":{\"from\":\"2024-01-01\"},\"span\":{\"end\":661,\"fingerprint\":\"sha256:442dd56404f5a4c85a2543fc1402f9f9d5ba75a67f26b76f3d26558cbcd963a3\",\"start\":383},\"unit\":{\"kind\":\"artikel\",\"number\":\"120\"}},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "checks": [
+          {
+            "check": "edition",
+            "status": "passed"
+          },
+          {
+            "check": "document_fingerprint",
+            "status": "passed"
+          },
+          {
+            "check": "publisher_hash",
+            "status": "passed"
+          },
+          {
+            "check": "span_fingerprint",
+            "status": "passed"
+          },
+          {
+            "check": "xml_parent",
+            "detail": "the span is artikel 119a",
+            "status": "failed"
+          },
+          {
+            "check": "windows_as_stated_now",
+            "status": "passed"
+          }
+        ],
+        "result": "failed"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"verify-citation\",\"request\":{\"as_known_on\":\"2026-12-01\",\"as_of\":\"2024-05-01\",\"basis\":\"mechanical\",\"caveats\":[{\"kind\":\"windows_as_stated_now\",\"manifest_read_on\":\"2026-12-02\"},{\"authentic_in\":[\"Staatsblad\",\"Staatscourant\",\"Tractatenblad\"],\"kind\":\"not_authentic\"}],\"fingerprint\":\"sha256:2cb3dc6700bd99c8dba10eae9ebdcddc2a0d0df9351ead8b9933bc4363b5d106\",\"in_force\":{\"from\":\"2024-01-01\",\"until\":\"2024-12-31\"},\"jurisdiction\":\"nl\",\"publisher_hash\":{\"algorithm\":\"sha512\",\"value\":\"5c0733426d3535e2c553834ba9cb5d4e1cf125511ece0fcc8ce16f23f633408d03ef79a0d039d79d33199f4d0ec9f198632579dfd8c7a9c1a4be864c0e4e1613\"},\"publisher_url\":\"https://repository.officiele-overheidspublicaties.nl/bwb/BWBR9999701/2024-01-01_0/xml/BWBR9999701_2024-01-01_0.xml\",\"register\":\"bwb\",\"regulation\":\"BWBR9999701\",\"rendition\":\"2024-01-01_0\",\"shown\":{\"from\":\"2024-01-01\"},\"span\":{\"end\":662,\"fingerprint\":\"sha256:8698cfb8cc59f0197732ad6e1662c6e11d1160d9905d0bc2ed63d90d8e14b40a\",\"start\":383},\"unit\":{\"kind\":\"artikel\",\"number\":\"119a\"}},\"scope\":\"nl@f82ae61c8f7f5b08306edc6506ba6ba434f5ebbcb483318c0177771df614290c\"}": {
+      "answer": {
+        "checks": [
+          {
+            "check": "edition",
+            "status": "passed"
+          },
+          {
+            "check": "document_fingerprint",
+            "detail": "the held file's SHA-256 is not the citation's fingerprint",
+            "status": "failed"
+          },
+          {
+            "check": "publisher_hash",
+            "detail": "the publisher hash is not the held edition's publisher_sha512",
+            "status": "failed"
+          },
+          {
+            "check": "span_fingerprint",
+            "detail": "the bytes at the span are not the span's fingerprint",
+            "status": "failed"
+          },
+          {
+            "check": "xml_parent",
+            "detail": "the span is not one whole artikel or lid element",
+            "status": "failed"
+          },
+          {
+            "check": "windows_as_stated_now",
+            "status": "passed"
+          }
+        ],
+        "result": "failed"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"verify-citation\",\"request\":{\"as_known_on\":\"2026-12-01\",\"as_of\":\"2024-05-01\",\"basis\":\"mechanical\",\"caveats\":[{\"kind\":\"windows_as_stated_now\",\"manifest_read_on\":\"2026-12-02\"}],\"fingerprint\":\"sha256:618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7\",\"in_force\":{\"from\":\"2024-01-01\",\"until\":\"2024-12-31\"},\"jurisdiction\":\"eu\",\"publisher_hash\":{\"algorithm\":\"sha512\",\"value\":\"3a03f7ae3242d0d0c4c5b3304d5ebc520f0839661e7b196395717400b038d927102da9aacc2a320380c5caf7d789df0627b7509e8b4b381b6963fb81bd59b825\"},\"register\":\"cellar\",\"regulation\":\"32099R9901\",\"rendition\":\"02099R9901-20240101\",\"shown\":{\"from\":\"2024-01-01\"},\"span\":{\"end\":579,\"fingerprint\":\"sha256:52622a4c68650543751d553f3b86344f159d7a5649699616e3b4ed17fd8e2d1d\",\"start\":304},\"unit\":{\"kind\":\"artikel\",\"number\":\"2\"}},\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "checks": [
+          {
+            "check": "edition",
+            "detail": "no VLRS annex for register cellar in eu",
+            "status": "failed"
+          },
+          {
+            "check": "document_fingerprint",
+            "detail": "the edition check failed, so no held file is credited",
+            "status": "not_supported"
+          },
+          {
+            "check": "publisher_hash",
+            "detail": "no VLRS annex for register cellar in eu",
+            "status": "not_supported"
+          },
+          {
+            "check": "span_fingerprint",
+            "detail": "the edition check failed, so no held file is credited",
+            "status": "not_supported"
+          },
+          {
+            "check": "xml_parent",
+            "detail": "the edition check failed, so no held file is credited",
+            "status": "not_supported"
+          },
+          {
+            "check": "windows_as_stated_now",
+            "detail": "no VLRS annex for register cellar in eu",
+            "status": "not_supported"
+          }
+        ],
+        "result": "failed"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    },
+    "{\"operation\":\"verify-citation\",\"request\":{\"as_known_on\":\"2026-12-01\",\"as_of\":\"2024-05-01\",\"basis\":\"mechanical\",\"caveats\":[{\"kind\":\"windows_as_stated_now\",\"manifest_read_on\":\"2026-12-02\"}],\"fingerprint\":\"sha256:f316ef2211a48cf12848c067b898886b0e4bed444ade681caf759a41d3a3efe6\",\"in_force\":{\"from\":\"2024-01-01\",\"until\":\"2024-12-31\"},\"jurisdiction\":\"eu\",\"publisher_hash\":{\"algorithm\":\"sha512\",\"value\":\"41b87f21d73f0e872eea3f6390ea616e65455db7b900a6470f8476feb16d6b5b3b87def5dc8aa97d9b1e53b23a7f6c4674df0578fbaee5462954b85171302ac8\"},\"register\":\"cellar\",\"regulation\":\"32099R9901\",\"rendition\":\"02099R9901-20240101\",\"shown\":{\"from\":\"2024-01-01\"},\"span\":{\"end\":583,\"fingerprint\":\"sha256:a08c58f234c1c12842e1f2f624c8993d826a7e919aadf47b7584f9e9562a383d\",\"start\":304},\"unit\":{\"kind\":\"artikel\",\"number\":\"2\"}},\"scope\":\"eu@80bd5b7d3b37c191919095ea2197c56c5435f860e221b1d8148599b5eee68754\"}": {
+      "answer": {
+        "checks": [
+          {
+            "check": "edition",
+            "detail": "no VLRS annex for register cellar in eu",
+            "status": "failed"
+          },
+          {
+            "check": "document_fingerprint",
+            "detail": "the edition check failed, so no held file is credited",
+            "status": "not_supported"
+          },
+          {
+            "check": "publisher_hash",
+            "detail": "no VLRS annex for register cellar in eu",
+            "status": "not_supported"
+          },
+          {
+            "check": "span_fingerprint",
+            "detail": "the edition check failed, so no held file is credited",
+            "status": "not_supported"
+          },
+          {
+            "check": "xml_parent",
+            "detail": "the edition check failed, so no held file is credited",
+            "status": "not_supported"
+          },
+          {
+            "check": "windows_as_stated_now",
+            "detail": "no VLRS annex for register cellar in eu",
+            "status": "not_supported"
+          }
+        ],
+        "result": "failed"
+      },
+      "contract": "checkablelaw.benchmark-reply/0.1",
+      "outcome": "answered"
+    }
+  },
+  "synthetic": true,
+  "tool": {
+    "commit": "728f1f86f3eab0d045ee6c6f239ea7dad37b8095",
+    "commit_on_origin": false,
+    "name": "checkable",
+    "program_sha256": "4945655c8ee995d42784a93eebe0071ef804160332bfb2bd8fef668cb1d31e7f"
+  }
+}
