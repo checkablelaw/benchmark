@@ -60,7 +60,7 @@ Every case has `id`, `kind` and `title`. All but the last two kinds have `source
 - `expect` a refusal: `outcome`, and optional `edition`.
 - `cited`: `edition`, `start`, `end`, `file_sha256`, `publisher_sha512` and `span_sha256`, all about a file the package doesn't hold.
 - `questions`: two or more `{source, ask, expect}`, each to another source.
-- `known_issues`, optional: `[{id, code}]`. A failure with exactly that `code` counts as known, and still as failed. In a `mixed_jurisdiction` case, text of one source under another's jurisdiction fails as `<source>_answered_as_<jurisdiction>`, such as `eu_answered_as_nl`. The other direction has another code, so it isn't known.
+- `known_issues`, optional: `[{id, code}]`. A failure with exactly that `code` counts as known, and still as failed. In a `mixed_jurisdiction` case, text of one source under another's jurisdiction fails as `<source>_answered_as_<jurisdiction>`, such as `eu_answered_as_nl`. A store that no longer has a source fails as `<source>_lost_from_store`. The other direction, or the loss of another source, has another code, so it isn't known.
 
 VLRS has an annex for the Dutch BWB register only. Every citation check on another register is therefore expected to be unsupported, and fails if it passes.
 

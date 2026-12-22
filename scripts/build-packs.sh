@@ -85,6 +85,6 @@ jq -n --arg notice "$notice" --arg nl "$(pin nl)" --arg eu "$(pin eu)" --argjson
  cases:[
  {id:"simultaneous-sources",kind:"simultaneous_sources",title:"Two Sources in stores of their own answer side by side",questions:$q},
  {id:"mixed-package",kind:"mixed_jurisdiction",title:"Both Sources merged into one Dutch package",into:"package",questions:$q,known_issues:[{id:"LAW-109",code:"eu_answered_as_nl"}]},
- {id:"mixed-store",kind:"mixed_jurisdiction",title:"Both Sources installed into one store",into:"store",questions:$q,known_issues:[{id:"LAW-112",code:"source_lost_from_store"}]}
+ {id:"mixed-store",kind:"mixed_jurisdiction",title:"Both Sources installed into one store",into:"store",questions:$q,known_issues:[{id:"LAW-112",code:"nl_lost_from_store"}]}
  ]}' >packs/synthetic-cross.json
 jq -n '{contract:"checkablelaw.benchmark-suite/0.1",name:"synthetic",version:"0.1.0",packs:["packs/synthetic-nl.json","packs/synthetic-eu.json","packs/synthetic-cross.json"]}' >suite.json

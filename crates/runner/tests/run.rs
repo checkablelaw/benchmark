@@ -41,7 +41,7 @@ fn the_recorded_engine_gives_each_case_its_outcome() {
     assert_eq!(run.conclusion(), "known_failures");
     for (case, issue, code) in [
         ("mixed-package", "LAW-109", "eu_answered_as_nl"),
-        ("mixed-store", "LAW-112", "source_lost_from_store"),
+        ("mixed-store", "LAW-112", "nl_lost_from_store"),
     ] {
         let mixed = row(&run, &format!("synthetic-cross/{case}/jurisdictions-kept-apart"));
         assert_eq!(mixed.known_issue.as_deref(), Some(issue), "{case}");
@@ -655,6 +655,23 @@ fn the_known_mislabel_covers_one_direction() {
 fn a_broken_lookup_is_not_covered_by_the_known_mislabel() {
     let run = run_labelled([Some("nl"), Some("nl")], |_| Reply::Broken { detail: String::new() });
     assert_mixed_package_fails(&run, "answered_instead_of_refused");
+}
+
+/// LAW-112 is a second install that drops the first Source. A store that drops the second one has
+/// another fault.
+#[test]
+fn the_known_loss_covers_the_first_source_only() {
+    let run = run_changed(|call, reply| match call.request {
+        Some(request) if call.scope.starts_with("one-store") => {
+            let dutch = request.text("work").unwrap().starts_with("BWBR");
+            right_answer(call, dutch && request.text("jurisdiction") == Some("nl"))
+        }
+        _ => reply,
+    });
+    let row = row(&run, MIXED_STORE);
+    assert_eq!(row.code, "eu_lost_from_store");
+    assert_eq!(row.known_issue, None);
+    assert_eq!(run.conclusion(), "failed");
 }
 
 /// The first install puts one Source in an empty store, so it mixes nothing.

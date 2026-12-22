@@ -860,7 +860,7 @@ impl Session<'_> {
             }
             if is_own && into_store {
                 return Ok(match outcome {
-                    "work_not_in_package" => Verdict::failed("source_lost_from_store").seen(key),
+                    "work_not_in_package" => Verdict::failed(&format!("{key}_lost_from_store")).seen(key),
                     _ => Verdict::failed("not_found").seen(outcome),
                 });
             }
