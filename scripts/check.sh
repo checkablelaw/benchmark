@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # Everything CI checks, in one command. It needs no network, no engine and no secret: the replies come
-# from a recording about synthetic Sources. It needs Linux, jq and the pinned Rust toolchain.
+# from a recording about synthetic Sources. It needs Linux, jq, the pinned Rust toolchain and a git
+# clone with its whole history, which scripts/scan-history.sh reads.
 #
 # usage: scripts/check.sh
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+
+scripts/test-scan-history.sh
+scripts/scan-history.sh
 
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked --offline -- -D warnings
