@@ -42,7 +42,7 @@ Checks are counted per layer: Source conformance, engine retrieval, exact quotes
 
 Citation cases also count three observations apart, in `citation_dimensions`: `text_integrity` (the hashes), `article_identity` (whether the bytes are the article the citation names) and `version_support` (whether the checker holds that edition). A checker that reads bytes only passes a relabelled article on the first and fails on the second.
 
-**A known issue still counts as failed.** A pack can name one failure code of a case as known, such as LAW-109 for a package that mixes jurisdictions. The run then ends in `known_failures` and exits 0. Another failure in the same case exits 1.
+**A known issue still counts as failed.** A pack can name one failure code of a case as known: LAW-109 when a package that mixes jurisdictions answers EU law as Dutch, LAW-112 when a second install in a store drops the first Source. The run then ends in `known_failures` and exits 0. Another failure in the same case exits 1. A mixed package that gives right answers is one: it should have been refused at install.
 
 Two runs on the same inputs give the same bytes, apart from `date`. `--date` fixes that too. The result also pins the suite and pack versions, each Source's digest and language, the tool's commit and program digest, and the environment.
 

@@ -1,5 +1,5 @@
 mod common;
-use checkable_benchmark::implementation::{Call, Operation, Reply};
+use checkable_benchmark::implementation::{Call, Implementation, Operation, Reply};
 use checkable_benchmark::json::Value;
 use checkable_benchmark::run;
 use common::*;
@@ -39,9 +39,14 @@ fn the_recorded_engine_gives_each_case_its_outcome() {
     }
     assert!(run.missing.is_empty(), "{:?}", run.missing);
     assert_eq!(run.conclusion(), "known_failures");
-    let mixed = row(&run, "synthetic-cross/mixed-package/jurisdictions-kept-apart");
-    assert_eq!(mixed.known_issue.as_deref(), Some("LAW-109"));
-    assert_eq!(mixed.code, "answered_as_another_jurisdiction");
+    for (case, issue, code) in [
+        ("mixed-package", "LAW-109", "answered_as_another_jurisdiction"),
+        ("mixed-store", "LAW-112", "source_lost_from_store"),
+    ] {
+        let mixed = row(&run, &format!("synthetic-cross/{case}/jurisdictions-kept-apart"));
+        assert_eq!(mixed.known_issue.as_deref(), Some(issue), "{case}");
+        assert_eq!(mixed.code, code, "{case}");
+    }
 }
 
 /// The five cases of LAW-91, in the pattern the engine shows on a real package.
@@ -219,11 +224,60 @@ fn an_implementation_that_supports_nothing_passes_nothing() {
     assert!(passed.is_empty(), "{passed:?}");
 }
 
-/// A mixed package counts only when it's refused or answered under the right jurisdiction, and a
-/// known issue covers only the failure it names.
+const MIXED_PACKAGE: &str = "synthetic-cross/mixed-package/jurisdictions-kept-apart";
+
+/// The mixed package answers as `reply` says, given the jurisdiction asked for and whether the work
+/// is that jurisdiction's own.
+fn run_mixed_package(reply: impl Fn(&Call, bool) -> Reply + Sync) -> run::Run {
+    run_changed(|call, given| match call.request {
+        Some(request) if call.scope.starts_with("one-package") => {
+            let dutch = request.text("work").unwrap().starts_with("BWBR");
+            reply(call, dutch == (request.text("jurisdiction") == Some("nl")))
+        }
+        _ => given,
+    })
+}
+
+fn not_in_package(call: &Call) -> Reply {
+    let mut answer = call.request.unwrap().clone();
+    set(&mut answer, &["contract"], text("checkablelaw.lookup-response/0.1"));
+    set(&mut answer, &["outcome"], text("work_not_in_package"));
+    Reply::Answered(answer)
+}
+
+/// One package holds one Source. Right answers from a mixed one still mean it was accepted.
 #[test]
-fn the_mixed_package_passes_only_when_the_engine_is_fixed() {
-    let id = "synthetic-cross/mixed-package/jurisdictions-kept-apart";
+fn a_mixed_package_that_answers_correctly_was_still_not_refused() {
+    let suite = suite();
+    let run = run_mixed_package(|call, own| {
+        if !own {
+            return not_in_package(call);
+        }
+        let key = call.request.unwrap().text("jurisdiction").unwrap();
+        let scope = format!("{key}@{}", suite.sources[key].pinned_sha256);
+        recorded().call(&Call { scope: &scope, ..*call })
+    });
+    let row = row(&run, MIXED_PACKAGE);
+    assert_eq!(row.outcome.name(), "failed");
+    assert_eq!(row.code, "answered_instead_of_refused");
+    assert_eq!(row.known_issue, None);
+    assert_eq!(run.conclusion(), "failed");
+}
+
+#[test]
+fn a_mixed_package_that_installs_and_answers_nothing_was_not_refused() {
+    let run = run_mixed_package(|call, _| not_in_package(call));
+    let row = row(&run, MIXED_PACKAGE);
+    assert_eq!(row.outcome.name(), "failed");
+    assert_eq!(row.code, "installed_instead_of_refused");
+    assert_eq!(run.conclusion(), "failed");
+}
+
+/// A mixed package counts only when its install is refused for its jurisdictions, and a known issue
+/// covers only the failure it names.
+#[test]
+fn a_mixed_package_passes_only_when_its_install_is_refused() {
+    let id = MIXED_PACKAGE;
     let mixed = |call: &Call| call.package.is_some_and(|p| p.ends_with("mixed"));
     let refused = |code: &'static str| {
         run_changed(move |call, reply| {

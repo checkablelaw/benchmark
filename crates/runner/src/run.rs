@@ -774,6 +774,8 @@ impl Session<'_> {
         Ok((label, passage(&forged, &bytes)?))
     }
 
+    /// One package holds one Source, so a mixed package must be refused at install and no answer
+    /// from it counts. A store may also keep the Sources apart.
     fn mixed(&self, into_store: bool, questions: &[(String, Question)]) -> Result<Verdict, Stop> {
         let sources: Vec<&Source> = questions.iter().map(|(key, _)| &self.suite.sources[key]).collect();
         let dir = self.scratch.dir()?;
@@ -812,8 +814,8 @@ impl Session<'_> {
                 }
             }
         }
-        let mut refused = None;
-        for (n, (key, question)) in questions.iter().enumerate() {
+        let mut answered = false;
+        for (key, question) in questions {
             let held = self.held(key);
             let request = question.ask.request(held.text("jurisdiction"));
             let answer = self.ask(Operation::Lookup, &scope, &store, &request)?;
@@ -823,6 +825,7 @@ impl Session<'_> {
                     .is_good()
             };
             if ANSWER.iter().all(|(check, _)| holds(check)) {
+                answered = true;
                 continue;
             }
             if answer.text("outcome") == Some("found") {
@@ -836,13 +839,12 @@ impl Session<'_> {
             if into_store {
                 return Ok(Verdict::failed("source_lost_from_store").seen(key));
             }
-            // The merged package states the first Source's jurisdiction, so that one must answer.
-            if n == 0 {
-                return Ok(Verdict::failed("source_lost_from_package").seen(key));
-            }
-            refused = Some(Verdict::refused("other_jurisdiction_not_answered").seen(key));
         }
-        Ok(refused.unwrap_or_else(Verdict::success))
+        Ok(match (into_store, answered) {
+            (true, _) => Verdict::success(),
+            (false, true) => Verdict::failed("answered_instead_of_refused"),
+            (false, false) => Verdict::failed("installed_instead_of_refused"),
+        })
     }
 
     /// The first Source's package with the works and files of the others added. Each added work

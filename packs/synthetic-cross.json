@@ -147,7 +147,7 @@
       ],
       "known_issues": [
         {
-          "id": "LAW-109",
+          "id": "LAW-112",
           "code": "source_lost_from_store"
         }
       ]

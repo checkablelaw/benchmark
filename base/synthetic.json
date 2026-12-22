@@ -1405,7 +1405,7 @@
       "code": "source_lost_from_store",
       "id": "synthetic-cross/mixed-store/jurisdictions-kept-apart",
       "kind": "mixed_jurisdiction",
-      "known_issue": "LAW-109",
+      "known_issue": "LAW-112",
       "layer": "engine_retrieval",
       "observed": "nl",
       "outcome": "failed",
@@ -1548,7 +1548,7 @@
   },
   "missing": [],
   "notice": "SYNTHETIC: every Source in this run was invented. It says nothing about real law.",
-  "outcomes_sha256": "ce021d6fd0cc70051212994a0fbeabb73b09850e6d99dc37764d2b2a8352e962",
+  "outcomes_sha256": "cae318802d67c92782292a4c9c6685b9bbdadb37ffe797d37a4f646f72761fae",
   "sources": {
     "eu": {
       "jurisdiction": "eu",
@@ -1592,7 +1592,7 @@
       },
       {
         "name": "synthetic-cross",
-        "sha256": "7f6337b62cbaa9bb898d4627f1a808c5c4113393d145fb3e72f3012e944268c4",
+        "sha256": "a22d0533d2c1104e7fb5b2f908122d31acbeeccf1db02bfcb0373dc1c16e658b",
         "synthetic": true,
         "version": "0.1.0"
       }
