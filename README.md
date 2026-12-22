@@ -36,7 +36,7 @@ Each case makes several checks, and each check has one outcome:
 | `skipped` | `skipped` | This run can't check it, such as a link that needs the network. Never a pass |
 | `failed` | `failed` | Anything else, a crash included |
 
-A check that gave no outcome, because its package isn't there, is `missing` and fails the run.
+A check that gave no outcome, because its package isn't there or because only the base has it, is `missing` and fails the run.
 
 Checks are counted per layer: Source conformance, engine retrieval, exact quotes and editions. AI response and legal review have no cases, so they are always `not_run`.
 
@@ -58,6 +58,8 @@ The base is an earlier `result.json`. The comparison goes check by check, so a g
 - a check now fails that didn't before;
 - a check is gone, whatever the suite now says;
 - a check has the same id over a case that asks something else.
+
+The `conclusion` is then `worse_than_base`, whatever else the run found. A check that's gone counts as `missing`, in the layer and citation dimension it had in the base, so `total` doesn't shrink.
 
 To retire or change a case, change the base in the same pull request, where a reviewer sees it. A Source with another digest than in the base is named and doesn't fail by itself.
 

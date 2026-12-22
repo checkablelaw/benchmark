@@ -2,6 +2,7 @@
 //! shows up as missing and never drops out of the count.
 
 use crate::citation::{self, Expected, Passage, Report};
+use crate::compare::{Comparison, compare};
 use crate::digest::{sha256, sha512};
 use crate::implementation::{Call, Implementation, Operation, Reply};
 use crate::json::{Value, object, string, strings};
@@ -151,6 +152,7 @@ pub struct Run {
     pub rows: Vec<Row>,
     pub missing: Vec<String>,
     missing_checks: Vec<(String, Layer)>,
+    worse_than_base: bool,
     /// Who answered. The caller states it, since the runner can't tell a commit from a binary.
     pub tool: Value,
     /// Why replies were unusable. Can name local folders, so it's never part of the result.
@@ -337,6 +339,7 @@ pub fn run(suite: &Suite, implementation: &dyn Implementation, only: &[String]) 
         rows,
         missing: missing_checks.iter().map(|(id, _)| id.clone()).collect(),
         missing_checks,
+        worse_than_base: false,
         tool: Value::Null,
         diagnostics: session.diagnostics.into_inner().unwrap_or_else(PoisonError::into_inner),
         synthetic: used.iter().all(|p| p.synthetic),
@@ -1050,11 +1053,32 @@ impl Drop for Scratch {
 }
 
 impl Run {
-    /// `passed`, `known_failures` when every failure is one a pack names, `nothing_passed` when no
-    /// check gave evidence, or `failed`. A missing check fails the run.
+    /// Compares this run with `base`. A check only the base has becomes a missing one, in the layer
+    /// the base gives it, so the counts can't shrink unseen.
+    pub fn compare_with(&mut self, base: &Value, sources: &[String]) -> Result<Comparison, String> {
+        let comparison = compare(base, &self.to_json(""), sources)?;
+        for check in base.list("checks") {
+            let id = check.text("id").unwrap_or("").to_string();
+            if !comparison.lost.contains(&id) || self.missing.contains(&id) {
+                continue;
+            }
+            let layer = Layer::ALL.into_iter().find(|l| Some(l.name()) == check.text("layer"));
+            let layer = layer.ok_or_else(|| format!("the base: {id} has no known layer"))?;
+            self.missing.push(id.clone());
+            self.missing_checks.push((id, layer));
+        }
+        self.worse_than_base = !comparison.holds();
+        Ok(comparison)
+    }
+
+    /// `worse_than_base` before anything else, then `passed`, `known_failures` when every failure is
+    /// one a pack names, `nothing_passed` when no check gave evidence, or `failed`. A missing check
+    /// fails the run.
     pub fn conclusion(&self) -> &'static str {
         let mut failed = self.rows.iter().filter(|r| r.outcome == Outcome::Failed).peekable();
-        if !self.missing.is_empty() {
+        if self.worse_than_base {
+            "worse_than_base"
+        } else if !self.missing.is_empty() {
             "failed"
         } else if failed.peek().is_some() {
             if failed.all(|r| r.known_issue.is_some()) {

@@ -1,4 +1,3 @@
-use checkable_benchmark::compare::compare;
 use checkable_benchmark::digest::sha256;
 use checkable_benchmark::implementation::{Adapter, Checkable, Implementation, Recorded, Recorder, serve};
 use checkable_benchmark::json::{self, Value, object, string};
@@ -204,15 +203,17 @@ fn run_command(options: &Options) -> Result<bool, String> {
     for line in &done.diagnostics {
         eprintln!("note: {line}");
     }
-    let mut result = done.to_json(&date);
-    let mut holds = matches!(done.conclusion(), "passed" | "known_failures");
+    let mut comparison = None;
     if let Some((base, digest)) = base {
-        let comparison = compare(&base, &result, &sources)?;
-        holds &= comparison.holds();
-        let mut comparison = comparison.to_json();
-        comparison.insert("base_sha256", string(digest));
+        let mut compared = done.compare_with(&base, &sources)?.to_json();
+        compared.insert("base_sha256", string(digest));
+        comparison = Some(compared);
+    }
+    let mut result = done.to_json(&date);
+    if let Some(comparison) = comparison {
         result.insert("comparison", comparison);
     }
+    let holds = matches!(done.conclusion(), "passed" | "known_failures");
     let summary = report::summary(&result);
     if let Some(out) = options.get("--out").map(Path::new) {
         fs::create_dir_all(out).map_err(|e| format!("{}: {e}", out.display()))?;

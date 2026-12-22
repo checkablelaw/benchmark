@@ -22,7 +22,7 @@ pub fn badge(result: &Value) -> Value {
         count(counts, "failed"),
     );
     let (message, color) = match result.text("conclusion") {
-        _ if base_broken(result) => ("worse than its base".to_string(), "red"),
+        Some("worse_than_base") => ("worse than its base".to_string(), "red"),
         Some("passed") => (format!("{passed} held"), "brightgreen"),
         Some("known_failures") => (format!("{passed} held, {failed} known failures"), "yellow"),
         Some("nothing_passed") => ("nothing passed".to_string(), "lightgrey"),
@@ -73,6 +73,7 @@ pub fn summary(result: &Value) -> String {
         Some("passed") => "every check that ran held",
         Some("known_failures") => "the only failures are known issues, and they do not count as passed",
         Some("nothing_passed") => "no check gave evidence",
+        Some("worse_than_base") => "worse than its base",
         _ => "failed",
     };
     let mut out = format!(
