@@ -1,0 +1,77 @@
+{
+  "format": "source-nl-bwb/index@1",
+  "work": "BWBR9999701",
+  "expression": "2025-01-01_0",
+  "file": "BWBR9999701_2025-01-01_0.xml",
+  "complete": true,
+  "units": [
+    {
+      "article": "1",
+      "paragraph": null,
+      "repealed": false,
+      "path": "/Boek9/Artikel1",
+      "parents": [
+        "Boek9"
+      ],
+      "start": 240,
+      "end": 383
+    },
+    {
+      "article": "119a",
+      "paragraph": null,
+      "repealed": false,
+      "path": "/Boek9/Artikel119a",
+      "parents": [
+        "Boek9"
+      ],
+      "start": 383,
+      "end": 662
+    },
+    {
+      "article": "119a",
+      "paragraph": "1",
+      "repealed": false,
+      "path": "/Boek9/Artikel119a/Lid1",
+      "parents": [
+        "Boek9",
+        "Artikel119a"
+      ],
+      "start": 455,
+      "end": 546
+    },
+    {
+      "article": "119a",
+      "paragraph": "2",
+      "repealed": false,
+      "path": "/Boek9/Artikel119a/Lid2",
+      "parents": [
+        "Boek9",
+        "Artikel119a"
+      ],
+      "start": 546,
+      "end": 652
+    },
+    {
+      "article": "120",
+      "paragraph": null,
+      "repealed": false,
+      "path": "/Boek9/Artikel120",
+      "parents": [
+        "Boek9"
+      ],
+      "start": 662,
+      "end": 802
+    },
+    {
+      "article": "121",
+      "paragraph": null,
+      "repealed": false,
+      "path": "/Boek9/Artikel121",
+      "parents": [
+        "Boek9"
+      ],
+      "start": 802,
+      "end": 921
+    }
+  ]
+}

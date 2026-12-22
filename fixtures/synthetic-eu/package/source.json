@@ -1,0 +1,119 @@
+{
+  "contract": "checkablelaw.source-manifest/0.1",
+  "synthetic": true,
+  "package": {
+    "name": "synthetic-eu-cellar-style",
+    "version": "0.1.0"
+  },
+  "jurisdiction": "eu",
+  "language": "en",
+  "register": "CELLAR",
+  "rights": {
+    "retain": "permitted",
+    "redistribute": "permitted",
+    "attribution": "permitted"
+  },
+  "works": [
+    {
+      "work": "32099R9901",
+      "title": "Synthetic test act, not law",
+      "publisher_manifest": {
+        "path": "inputs/32099R9901/manifest.xml",
+        "url": "https://example.invalid/synthetic/32099R9901/manifest.xml",
+        "generated_at": "2026-12-01T04:00:00+01:00",
+        "retrieved": "2026-12-02"
+      },
+      "coverage": {
+        "from": "2023-01-01",
+        "until": "2025-12-31"
+      },
+      "editions": [
+        {
+          "edition": "02099R9901-20230101",
+          "publication_status": "consolidation",
+          "in_force": {
+            "from": "2023-01-01",
+            "until": "2023-12-31"
+          },
+          "shown": {
+            "from": "2023-01-01"
+          },
+          "registered_at": "2023-01-01T07:00:00+01:00",
+          "held": false
+        },
+        {
+          "edition": "02099R9901-20240101",
+          "publication_status": "consolidation",
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "shown": {
+            "from": "2024-01-01"
+          },
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "held": true,
+          "file": {
+            "path": "inputs/32099R9901/02099R9901-20240101.xml",
+            "size": 602,
+            "publisher_sha512": "3a03f7ae3242d0d0c4c5b3304d5ebc520f0839661e7b196395717400b038d927102da9aacc2a320380c5caf7d789df0627b7509e8b4b381b6963fb81bd59b825"
+          },
+          "reading": "indexed",
+          "index": "editions/32099R9901/02099R9901-20240101.index.json"
+        },
+        {
+          "edition": "02099R9901-20250101",
+          "publication_status": "consolidation",
+          "in_force": {
+            "from": "2025-01-01",
+            "until": "2025-12-31"
+          },
+          "shown": {
+            "from": "2025-01-01"
+          },
+          "registered_at": "2025-01-01T07:00:00+01:00",
+          "held": true,
+          "file": {
+            "path": "inputs/32099R9901/02099R9901-20250101.xml",
+            "size": 715,
+            "publisher_sha512": "41b87f21d73f0e872eea3f6390ea616e65455db7b900a6470f8476feb16d6b5b3b87def5dc8aa97d9b1e53b23a7f6c4674df0578fbaee5462954b85171302ac8"
+          },
+          "reading": "indexed",
+          "index": "editions/32099R9901/02099R9901-20250101.index.json"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "editions/32099R9901/02099R9901-20240101.index.json",
+      "size": 917,
+      "sha256": "e22169035007e8cd643b7540985825366666fee14cbe54ab06d4fc7e3afe62be"
+    },
+    {
+      "path": "editions/32099R9901/02099R9901-20250101.index.json",
+      "size": 1087,
+      "sha256": "d946ee66ea5840a67af61e59bf2e13f724c0daace943cc673aa182409c43fc3e"
+    },
+    {
+      "path": "inputs/32099R9901/02099R9901-20240101.xml",
+      "size": 602,
+      "sha256": "618276b7d6952bd3476d3d2855c02111da3426cf35633641f72d84db868ae7d7"
+    },
+    {
+      "path": "inputs/32099R9901/02099R9901-20250101.xml",
+      "size": 715,
+      "sha256": "f316ef2211a48cf12848c067b898886b0e4bed444ade681caf759a41d3a3efe6"
+    },
+    {
+      "path": "inputs/32099R9901/manifest.xml",
+      "size": 48,
+      "sha256": "94ca473b6b224f08c14914b3a57be6d827503e35beb2daa0d8b987cfcf43b343"
+    },
+    {
+      "path": "inputs/PROVENANCE.md",
+      "size": 99,
+      "sha256": "a2576df95a571a930ba2b8f724d087702e58c848d01b6d77372af5753c131f6a"
+    }
+  ]
+}

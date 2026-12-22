@@ -1,0 +1,58 @@
+{
+  "format": "source-nl-bwb/index@1",
+  "work": "32099R9901",
+  "expression": "02099R9901-20250101",
+  "file": "02099R9901-20250101.xml",
+  "complete": true,
+  "units": [
+    {
+      "article": "1",
+      "paragraph": null,
+      "repealed": false,
+      "path": "/Article1",
+      "parents": [],
+      "start": 189,
+      "end": 304
+    },
+    {
+      "article": "2",
+      "paragraph": null,
+      "repealed": false,
+      "path": "/Article2",
+      "parents": [],
+      "start": 304,
+      "end": 583
+    },
+    {
+      "article": "2",
+      "paragraph": "1",
+      "repealed": false,
+      "path": "/Article2/Par1",
+      "parents": [
+        "Article2"
+      ],
+      "start": 353,
+      "end": 455
+    },
+    {
+      "article": "2",
+      "paragraph": "2",
+      "repealed": false,
+      "path": "/Article2/Par2",
+      "parents": [
+        "Article2"
+      ],
+      "start": 455,
+      "end": 573
+    },
+    {
+      "article": "3",
+      "paragraph": null,
+      "repealed": false,
+      "path": "/Article3",
+      "parents": [],
+      "start": 583,
+      "end": 692
+    }
+  ]
+}

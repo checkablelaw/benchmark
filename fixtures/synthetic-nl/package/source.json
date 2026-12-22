@@ -1,0 +1,119 @@
+{
+  "contract": "checkablelaw.source-manifest/0.1",
+  "synthetic": true,
+  "package": {
+    "name": "synthetic-nl-bwb-style",
+    "version": "0.1.0"
+  },
+  "jurisdiction": "nl",
+  "language": "nl",
+  "register": "BWB",
+  "rights": {
+    "retain": "permitted",
+    "redistribute": "permitted",
+    "attribution": "permitted"
+  },
+  "works": [
+    {
+      "work": "BWBR9999701",
+      "title": "Synthetische proefwet, geen recht",
+      "publisher_manifest": {
+        "path": "inputs/BWBR9999701/manifest.xml",
+        "url": "https://example.invalid/synthetic/BWBR9999701/manifest.xml",
+        "generated_at": "2026-12-01T04:00:00+01:00",
+        "retrieved": "2026-12-02"
+      },
+      "coverage": {
+        "from": "2023-01-01",
+        "until": "2025-12-31"
+      },
+      "editions": [
+        {
+          "edition": "2023-01-01_0",
+          "publication_status": "consolidation",
+          "in_force": {
+            "from": "2023-01-01",
+            "until": "2023-12-31"
+          },
+          "shown": {
+            "from": "2023-01-01"
+          },
+          "registered_at": "2023-01-01T07:00:00+01:00",
+          "held": false
+        },
+        {
+          "edition": "2024-01-01_0",
+          "publication_status": "consolidation",
+          "in_force": {
+            "from": "2024-01-01",
+            "until": "2024-12-31"
+          },
+          "shown": {
+            "from": "2024-01-01"
+          },
+          "registered_at": "2024-01-01T07:00:00+01:00",
+          "held": true,
+          "file": {
+            "path": "inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml",
+            "size": 843,
+            "publisher_sha512": "408383b3ee0e96ea82fcd9b83da0e5ff1244548eb00c4ff52cfe50c6080b5fa96f8aa9a4e8a378d7d62c8c6aa257df7c64901e512ab570f973fb24745ec9e11c"
+          },
+          "reading": "indexed",
+          "index": "editions/BWBR9999701/2024-01-01_0.index.json"
+        },
+        {
+          "edition": "2025-01-01_0",
+          "publication_status": "consolidation",
+          "in_force": {
+            "from": "2025-01-01",
+            "until": "2025-12-31"
+          },
+          "shown": {
+            "from": "2025-01-01"
+          },
+          "registered_at": "2025-01-01T07:00:00+01:00",
+          "held": true,
+          "file": {
+            "path": "inputs/BWBR9999701/BWBR9999701_2025-01-01_0.xml",
+            "size": 963,
+            "publisher_sha512": "5c0733426d3535e2c553834ba9cb5d4e1cf125511ece0fcc8ce16f23f633408d03ef79a0d039d79d33199f4d0ec9f198632579dfd8c7a9c1a4be864c0e4e1613"
+          },
+          "reading": "indexed",
+          "index": "editions/BWBR9999701/2025-01-01_0.index.json"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "editions/BWBR9999701/2024-01-01_0.index.json",
+      "size": 1247,
+      "sha256": "7b202f7f875b61be144ea040c155ef933ec11c66cecfedb14937a8450d3b63e0"
+    },
+    {
+      "path": "editions/BWBR9999701/2025-01-01_0.index.json",
+      "size": 1450,
+      "sha256": "899ae48a04652dc14b7c6382bf036c74e53d835df11f3b4d7cb6e315ade09f92"
+    },
+    {
+      "path": "inputs/BWBR9999701/BWBR9999701_2024-01-01_0.xml",
+      "size": 843,
+      "sha256": "233f523d640e1bd6f32ab18df37b908e3f5d614ebb90515eb2721410faccd6cf"
+    },
+    {
+      "path": "inputs/BWBR9999701/BWBR9999701_2025-01-01_0.xml",
+      "size": 963,
+      "sha256": "2cb3dc6700bd99c8dba10eae9ebdcddc2a0d0df9351ead8b9933bc4363b5d106"
+    },
+    {
+      "path": "inputs/BWBR9999701/manifest.xml",
+      "size": 49,
+      "sha256": "737c189a1e6e9ae3f624dd0877705225675ce218c81e0a37767eaab2b804d052"
+    },
+    {
+      "path": "inputs/PROVENANCE.md",
+      "size": 99,
+      "sha256": "a2576df95a571a930ba2b8f724d087702e58c848d01b6d77372af5753c131f6a"
+    }
+  ]
+}
