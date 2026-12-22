@@ -51,8 +51,8 @@ Every case has `id`, `kind` and `title`. All but the last two kinds have `source
 | `citation_short_span_old_hash` | `ask`, `expect` found | One byte shorter with the old hash: refused |
 | `citation_edition_not_held` | `ask`, `cited` | Unsupported: never passed, and never a broken quote |
 | `evidence_links` | `ask`, `expect` found | Answer to edition to file to digest to span. The publisher's URL is skipped, since it needs the network |
-| `mixed_jurisdiction` | `into` `package`, `questions` | The install is refused with a code that contains `jurisdiction`. Any answer fails, a right one with `answered_instead_of_refused` |
-| `mixed_jurisdiction` | `into` `store`, `questions` | An install is refused that way, or each jurisdiction is answered as itself |
+| `mixed_jurisdiction` | `into` `package`, `questions` | The install is refused with a code that contains `jurisdiction`. Once it installs the case fails, whatever the lookups say: with `answered_instead_of_refused` after a right answer |
+| `mixed_jurisdiction` | `into` `store`, `questions` | The install that adds another jurisdiction is refused that way, or each jurisdiction is answered as itself |
 | `simultaneous_sources` | `questions` | Sources in stores of their own answer side by side, and refuse each other's works |
 
 - `ask`: `work`, `article`, `as_of`, and optional `paragraph`, `path` and `as_known_on`. The runner adds the package's jurisdiction.

@@ -74,6 +74,22 @@ fn an_optional_field_of_another_type_or_length_is_refused() {
     }
 }
 
+/// `load` gives the package from outside, which is no reason to skip what the pack says.
+#[test]
+fn a_replaced_package_path_is_still_checked() {
+    let declared = "\"../fixtures/synthetic-nl/package\"";
+    let long = format!("\"{}\"", "x".repeat(201));
+    for (name, value) in [("path-long", long.as_str()), ("path-object", "{\"law\": \"text\"}")] {
+        let error = load(name, |p| {
+            assert!(p.contains(declared));
+            p.replace(declared, value)
+        })
+        .err()
+        .unwrap();
+        assert!(error.contains("package must be"), "{error}");
+    }
+}
+
 /// Two packs that share a Source must mean the same package by it.
 #[test]
 fn a_source_declared_twice_must_be_the_same_package() {

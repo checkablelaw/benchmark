@@ -211,14 +211,9 @@ impl Suite {
                 return Err(format!("source key {key:?} has a character an id can't have"));
             }
             fields(source, &["package", "source_json_sha256"], &[])?;
+            let declared = required(source, "package")?;
             let folder = packages.iter().find(|(k, _)| k == key).map(|(_, dir)| dir.clone());
-            let package = match folder {
-                Some(dir) => dir,
-                None => file
-                    .parent()
-                    .unwrap_or(Path::new("."))
-                    .join(required(source, "package")?),
-            };
+            let package = folder.unwrap_or_else(|| file.parent().unwrap_or(Path::new(".")).join(declared));
             let pinned_sha256 = digest(source, "source_json_sha256", 64)?;
             if let Some(earlier) = self.sources.get(key)
                 && (earlier.pinned_sha256 != pinned_sha256

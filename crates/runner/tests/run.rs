@@ -341,6 +341,22 @@ fn an_answer_where_a_refusal_belongs_fails() {
     }
 }
 
+/// A Source that says it knows the other's work, but not this edition, doesn't refuse it.
+#[test]
+fn another_source_s_work_must_be_refused_as_not_in_the_package() {
+    let run = on_lookup(|_, answer| {
+        if answer.text("outcome") == Some("work_not_in_package") {
+            set(answer, &["outcome"], text("edition_not_held"));
+        }
+    });
+    for check in ["nl-refuses-eu", "eu-refuses-nl"] {
+        assert_eq!(
+            outcome(&run, &format!("synthetic-cross/simultaneous-sources/{check}")),
+            "failed"
+        );
+    }
+}
+
 #[test]
 fn a_refusal_for_another_reason_is_not_the_expected_one() {
     let run = run_changed(|call, reply| match reply {
@@ -477,32 +493,157 @@ fn not_in_package(call: &Call) -> Reply {
     Reply::Answered(answer)
 }
 
-/// One package holds one Source. Right answers from a mixed one still mean it was accepted.
-#[test]
-fn a_mixed_package_that_answers_correctly_was_still_not_refused() {
-    let suite = suite();
-    let run = run_mixed_package(|call, own| {
-        if !own {
-            return not_in_package(call);
-        }
-        let key = call.request.unwrap().text("jurisdiction").unwrap();
-        let scope = format!("{key}@{}", suite.sources[key].pinned_sha256);
-        recorded().call(&Call { scope: &scope, ..*call })
-    });
-    let row = row(&run, MIXED_PACKAGE);
-    assert_eq!(row.outcome.name(), "failed");
-    assert_eq!(row.code, "answered_instead_of_refused");
+/// What a package with only the asked jurisdiction's Source answers.
+fn right_answer(call: &Call, own: bool) -> Reply {
+    if !own {
+        return not_in_package(call);
+    }
+    let key = call.request.unwrap().text("jurisdiction").unwrap();
+    let scope = format!("{key}@{}", suite().sources[key].pinned_sha256);
+    recorded().call(&Call { scope: &scope, ..*call })
+}
+
+fn unsupported_lookup() -> Reply {
+    Reply::Unsupported {
+        code: "lookup_unsupported".into(),
+    }
+}
+
+fn assert_mixed_package_fails(run: &run::Run, code: &str) {
+    let row = row(run, MIXED_PACKAGE);
+    assert_eq!(row.outcome.name(), "failed", "{row:?}");
+    assert_eq!(row.code, code, "{row:?}");
     assert_eq!(row.known_issue, None);
     assert_eq!(run.conclusion(), "failed");
 }
 
+/// One package holds one Source. Right answers from a mixed one still mean it was accepted.
+#[test]
+fn a_mixed_package_that_answers_correctly_was_still_not_refused() {
+    assert_mixed_package_fails(&run_mixed_package(right_answer), "answered_instead_of_refused");
+}
+
 #[test]
 fn a_mixed_package_that_installs_and_answers_nothing_was_not_refused() {
-    let run = run_mixed_package(|call, _| not_in_package(call));
-    let row = row(&run, MIXED_PACKAGE);
-    assert_eq!(row.outcome.name(), "failed");
-    assert_eq!(row.code, "installed_instead_of_refused");
-    assert_eq!(run.conclusion(), "failed");
+    let broken = || Reply::Broken { detail: String::new() };
+    for run in [
+        run_mixed_package(|call, _| not_in_package(call)),
+        run_mixed_package(|_, _| unsupported_lookup()),
+        run_mixed_package(|_, _| broken()),
+    ] {
+        assert_mixed_package_fails(&run, "installed_instead_of_refused");
+    }
+}
+
+#[test]
+fn a_lookup_without_an_answer_does_not_erase_another_answer() {
+    for silent in ["eu", "nl"] {
+        let run = run_mixed_package(|call, own| {
+            if own && call.request.unwrap().text("jurisdiction") == Some(silent) {
+                unsupported_lookup()
+            } else {
+                right_answer(call, own)
+            }
+        });
+        assert_mixed_package_fails(&run, "answered_instead_of_refused");
+    }
+}
+
+/// The EU work found when asked as Dutch, with these labels, after `first` answered the Dutch work
+/// asked as EU law.
+fn run_labelled(labels: [Option<&'static str>; 2], first: impl Fn(&Call) -> Reply + Sync) -> run::Run {
+    run_changed(|call, reply| match (call.request, reply) {
+        (Some(request), Reply::Answered(mut answer)) if call.scope.starts_with("one-package") => {
+            if answer.text("outcome") != Some("found") {
+                return first(call);
+            }
+            assert_eq!(request.text("work"), Some("32099R9901"));
+            let Value::Object(map) = &mut answer else {
+                unreachable!()
+            };
+            for (key, label) in ["jurisdiction", "language"].into_iter().zip(labels) {
+                map.remove(key);
+                if let Some(label) = label {
+                    map.insert(key.into(), text(label));
+                }
+            }
+            Reply::Answered(answer)
+        }
+        (_, reply) => reply,
+    })
+}
+
+/// LAW-109 is EU law labelled as Dutch, and no other fault in the labels.
+#[test]
+fn only_a_wrong_jurisdiction_label_is_the_known_mislabel() {
+    let own = suite().sources["eu"]
+        .held
+        .as_ref()
+        .unwrap()
+        .text("language")
+        .to_string();
+    assert_ne!(own, "nl");
+    let known = run_labelled([Some("nl"), Some("nl")], not_in_package);
+    let known = row(&known, MIXED_PACKAGE);
+    assert_eq!(known.known_issue.as_deref(), Some("LAW-109"));
+    assert_eq!(known.observed.as_deref(), Some("32099R9901 found as nl"));
+    for (labels, code) in [
+        ([Some("eu"), Some("en")], "another_answer"),
+        ([Some("eu"), Some("nl")], "another_language"),
+        ([Some("nl"), Some("fr")], "another_language"),
+        ([None, None], "report_unusable"),
+        ([None, Some("nl")], "report_unusable"),
+        ([Some("nl"), None], "report_unusable"),
+        ([Some(""), Some("nl")], "report_unusable"),
+        ([Some("NL"), Some("nl")], "report_unusable"),
+        ([Some("nl"), Some("Dutch")], "report_unusable"),
+    ] {
+        let run = run_labelled(labels, not_in_package);
+        assert_mixed_package_fails(&run, code);
+        let observed = row(&run, MIXED_PACKAGE).observed.clone().unwrap();
+        assert!(!observed.contains("found as nl"), "{observed}");
+    }
+}
+
+#[test]
+fn a_mislabel_on_another_passage_is_not_the_known_one() {
+    let run = on_lookup(|request, answer| {
+        let is_known = request.text("work") == Some("32099R9901") && answer.text("jurisdiction") == Some("nl");
+        if is_known && answer.text("outcome") == Some("found") {
+            set(answer, &["provision", "span", "start"], Value::Integer(1));
+        }
+    });
+    assert_mixed_package_fails(&run, "another_answer");
+}
+
+/// The known mislabel doesn't cover a crash in the same case.
+#[test]
+fn a_broken_lookup_is_not_covered_by_the_known_mislabel() {
+    let run = run_labelled([Some("nl"), Some("nl")], |_| Reply::Broken { detail: String::new() });
+    assert_mixed_package_fails(&run, "answered_instead_of_refused");
+}
+
+/// The first install puts one Source in an empty store, so it mixes nothing.
+#[test]
+fn only_the_install_that_mixes_a_store_may_be_refused() {
+    let refuse = |second: bool| {
+        run_changed(move |call, reply| {
+            let is_store = call.operation == Operation::Install && call.scope.starts_with("one-store");
+            if is_store && call.scope.contains(",eu@") == second {
+                Reply::Refused {
+                    code: "wrong_jurisdiction".into(),
+                    detail: String::new(),
+                }
+            } else {
+                reply
+            }
+        })
+    };
+    let first = refuse(false);
+    assert_eq!(outcome(&first, MIXED_STORE), "failed");
+    assert_eq!(row(&first, MIXED_STORE).known_issue, None);
+    assert_eq!(first.conclusion(), "failed");
+    assert_eq!(outcome(&refuse(true), MIXED_STORE), "expected_refusal");
 }
 
 /// A mixed package counts only when its install is refused for its jurisdictions, and a known issue

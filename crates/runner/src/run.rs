@@ -804,57 +804,66 @@ impl Session<'_> {
                 true => format!("one-store({})", all[..=n].join(",")),
                 false => format!("one-package({})", all.join(",")),
             };
+            let jurisdiction = |n: usize| self.held(&sources[n].key).text("jurisdiction");
+            let mixes = !into_store || (0..n).any(|earlier| jurisdiction(earlier) != jurisdiction(n));
             match self.install(&scope, package, &store) {
-                Reply::Refused { code, .. } if code.contains("jurisdiction") => return Ok(Verdict::refused(&code)),
+                Reply::Refused { code, .. } if mixes && code.contains("jurisdiction") => {
+                    return Ok(Verdict::refused(&code));
+                }
                 reply => answered(reply)?,
             };
         }
 
-        let other_jurisdiction = Verdict::failed("answered_as_another_jurisdiction");
-        let holds = |key: &str, question: &Question, answer: &Value, check: &str| {
-            check_answer(&self.suite.sources[key], self.held(key), question, answer, check)
-                .outcome
-                .is_good()
-        };
-        // Right but for its label. A known issue names this code, so nothing less may get it.
-        let is_mislabelled = |key: &str, question: &Question, answer: &Value| {
-            let wrong = ANSWER.iter().filter(|(check, _)| !holds(key, question, answer, check));
-            wrong.map(|(check, _)| *check).eq(["jurisdiction-and-language"])
-        };
+        let all: Vec<&Held> = sources.iter().map(|s| self.held(&s.key)).collect();
+        // Every work asked under each other jurisdiction first, then under its own.
+        let mut asks = Vec::new();
         for (key, question) in questions {
             let own = self.held(key).text("jurisdiction");
-            for (other, _) in questions {
-                let asked = self.held(other).text("jurisdiction");
-                if asked == own {
+            let foreign = all.iter().map(|h| h.text("jurisdiction")).filter(|asked| *asked != own);
+            asks.extend(foreign.map(|asked| (key, question, asked)));
+        }
+        asks.extend(
+            questions
+                .iter()
+                .map(|(key, q)| (key, q, self.held(key).text("jurisdiction"))),
+        );
+
+        let (mut answered, mut broken) = (false, false);
+        for (key, question, asked) in asks {
+            let held = self.held(key);
+            let is_own = asked == held.text("jurisdiction");
+            let answer = match self.ask(Operation::Lookup, &scope, &store, &question.ask.request(asked)) {
+                Ok(answer) => answer,
+                Err(verdict) if into_store => return Err(verdict.into()),
+                // The package was accepted, and no lookup can make up for that or undo an answer.
+                Err(verdict) => {
+                    broken |= verdict.outcome == Outcome::Failed;
                     continue;
                 }
-                let answer = self.ask(Operation::Lookup, &scope, &store, &question.ask.request(asked))?;
-                if answer.text("outcome") == Some("found") {
-                    let verdict = if is_mislabelled(key, question, &answer) {
-                        other_jurisdiction
-                    } else {
-                        Verdict::failed("another_answer")
-                    };
-                    return Ok(verdict.seen(format!("{} found as {asked}", question.ask.work)));
+            };
+            let outcome = answer.text("outcome").unwrap_or("none");
+            if outcome == "found" {
+                let source = &self.suite.sources[key];
+                let holds = |check| check_answer(source, held, question, &answer, check).outcome.is_good();
+                if is_own && ANSWER.iter().all(|(check, _)| holds(check)) {
+                    answered = true;
+                    continue;
                 }
-            }
-        }
-        let mut answered = false;
-        for (key, question) in questions {
-            let request = question.ask.request(self.held(key).text("jurisdiction"));
-            let answer = self.ask(Operation::Lookup, &scope, &store, &request)?;
-            if ANSWER.iter().all(|(check, _)| holds(key, question, &answer, check)) {
-                answered = true;
-                continue;
-            }
-            match answer.text("outcome").unwrap_or("none") {
-                "found" if is_mislabelled(key, question, &answer) => return Ok(other_jurisdiction),
-                "found" => return Ok(Verdict::failed("another_answer")),
-                "work_not_in_package" if into_store => {
-                    return Ok(Verdict::failed("source_lost_from_store").seen(key));
+                let mut passage = ANSWER.iter().filter(|(check, _)| *check != "jurisdiction-and-language");
+                let is_passage = passage.all(|(check, _)| holds(check));
+                let verdict = misanswered(held, &all, &question.ask.work, &answer, is_passage);
+                // A known issue can name this code, and it mustn't cover the broken lookup too.
+                if broken && verdict.code == ANOTHER_JURISDICTION {
+                    answered = true;
+                    continue;
                 }
-                outcome if into_store => return Ok(Verdict::failed("not_found").seen(outcome)),
-                _ => {}
+                return Ok(verdict);
+            }
+            if is_own && into_store {
+                return Ok(match outcome {
+                    "work_not_in_package" => Verdict::failed("source_lost_from_store").seen(key),
+                    _ => Verdict::failed("not_found").seen(outcome),
+                });
             }
         }
         Ok(match (into_store, answered) {
@@ -905,6 +914,31 @@ fn answered(reply: Reply) -> Result<Value, Verdict> {
         Reply::Refused { code, .. } => Err(Verdict::failed("refused").seen(code)),
         Reply::Broken { .. } => Err(Verdict::failed("no_usable_reply")),
     }
+}
+
+const ANOTHER_JURISDICTION: &str = "answered_as_another_jurisdiction";
+
+/// What is wrong with an answer from a mixed package or store. Only the right passage under a
+/// readable label of another Source's jurisdiction is `ANOTHER_JURISDICTION`.
+fn misanswered(own: &Held, all: &[&Held], work: &str, answer: &Value, is_passage: bool) -> Verdict {
+    let label = |key: &str| answer.text(key).unwrap_or("none");
+    let (jurisdiction, language) = (label("jurisdiction"), label("language"));
+    let is_language = (2..=3).contains(&language.len()) && language.bytes().all(|b| b.is_ascii_lowercase());
+    let mut named = all.iter().filter(|h| h.text("jurisdiction") == jurisdiction).peekable();
+    let code = if named.peek().is_none() || !is_language {
+        "report_unusable"
+    } else if !is_passage {
+        "another_answer"
+    } else if language != own.text("language") && !named.any(|h| h.text("language") == language) {
+        "another_language"
+    } else if jurisdiction != own.text("jurisdiction") {
+        return Verdict::failed(ANOTHER_JURISDICTION).seen(format!("{work} found as {jurisdiction}"));
+    } else if language != own.text("language") {
+        "another_language"
+    } else {
+        "another_answer"
+    };
+    Verdict::failed(code).seen(format!("{work} jurisdiction={jurisdiction} language={language}"))
 }
 
 fn equal(holds: bool, otherwise: &str) -> Verdict {
