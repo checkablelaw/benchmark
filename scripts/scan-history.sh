@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Scans every commit, not only the last one, for what must never be published from here: local
-# paths, internal links and hosts, tokens, trailers, names of datasets and providers whose results
-# aren't released, identifiers of real publisher texts, and binary files. It reads each commit's
+# paths, internal links and hosts, private and loopback addresses, tokens, trailers, names of
+# datasets and providers whose results aren't released, identifiers of real publisher texts, and
+# binary files. It reads each commit's
 # whole tree: every file, every path, every link target and every byte for a NUL; and its message
 # and its author and committer lines. It prints where each finding is and its category, but not the
 # text it found; a tree-entry is a line of `git ls-tree -r <commit>`.
@@ -36,6 +37,11 @@ patterns=(
     $'internal-link\tamp[c]ode\\.com'
     $'internal-link\tona[m]p'
     $'internal-host\t[[:alnum:]-]\\.(inte[r]nal|co[r]p|lo[c]al)([^[:alnum:]_-]|$)'
+    $'private-address\t(^|[^[:alnum:].])(1[0]|12[7])\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}([^[:alnum:].]|$)'
+    $'private-address\t(^|[^[:alnum:].])17[2]\\.(1[6-9]|2[0-9]|3[01])\\.[0-9]{1,3}\\.[0-9]{1,3}([^[:alnum:].]|$)'
+    $'private-address\t(^|[^[:alnum:].])19[2]\\.168\\.[0-9]{1,3}\\.[0-9]{1,3}([^[:alnum:].]|$)'
+    $'private-address\t(^|[^[:alnum:]:])::[1]([^[:alnum:]:]|$)'
+    $'private-address\t(^|[^[:alnum:]:])(fe[89ab]|f[cd][0-9a-f])[0-9a-f]:[0-9a-f]{0,4}:'
     $'token\t(^|[^[:alnum:]])gh[pousr]_[[:alnum:]]{20,}'
     $'token\tgithub_p[a]t_[[:alnum:]_]{20,}'
     $'token\t(^|[^[:alnum:]])s[k]-[[:alnum:]_-]{20,}'

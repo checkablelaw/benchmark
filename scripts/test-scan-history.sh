@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Tests scripts/scan-history.sh on throwaway repositories: each plants one leak in a file, a commit
 # message, a file name, a link or a binary, and must exit 1; a clean one exits 0; bad input exits 2.
-# The leaks are put together at run time, so this file never holds one. Every identifier, host and
-# token in them is invented in the format of a real one.
+# The leaks are put together at run time, so this file never holds one. They follow the format of
+# real ones but hold no real private resource, account or thread reference.
 #
 # usage: scripts/test-scan-history.sh
 set -euo pipefail
@@ -39,7 +39,8 @@ expect() { # name code dir [args]
 }
 
 clean=$(repo clean)
-commit "$clean" "Add a synthetic act" act.xml 'SYNTHETIC BWBR9999701 32099R9901 under https://example.invalid/'
+commit "$clean" "Add a synthetic act" act.xml 'SYNTHETIC BWBR9999701 32099R9901 under https://example.invalid/
+public 172.32.0.1 192.169.0.1 11.0.0.1 2001:db8::1 fe7f::1 fe00:1::2 version 1.10.0.1 path std::io'
 expect clean 0 "$clean"
 
 t=tmp h=home u=Users
@@ -71,6 +72,14 @@ leaks=(
     "token-github-pat|github""_pat_0123456789abcdefghij_ABCDEFGHIJ"
     "token-secret-key|s""k-0123456789abcdefghijABCD"
     "token-aws|AK""IA0123456789ABCDEF"
+    "ip-10|http://1""0.12.0.5:8080/"
+    "ip-172|http://17""2.20.1.9/"
+    "ip-192|http://19""2.168.1.20/"
+    "ip-loopback|http://12""7.0.0.1:3000/"
+    "ip6-loopback|http://[:"":1]:3000/"
+    "ip6-link-local|fe""80::1%eth0"
+    "ip6-unique-fc|fc""00:1234::1"
+    "ip6-unique-fd|fd""12:3456::1"
 )
 for leak in "${leaks[@]}"; do
     name=${leak%%|*} text=${leak#*|}

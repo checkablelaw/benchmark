@@ -2,7 +2,7 @@
 
 One offline runner that asks an implementation of the [Source contract](docs/pack.md) for dated law, and checks each answer against references and hashes. It says what held. It gives no legal verdict and no Verified status.
 
-**Everything in this repository is synthetic.** The Dutch and EU Sources in `fixtures/` were invented for it, and are labelled so in the files and in every result. [PROVENANCE.md](PROVENANCE.md) says where each file comes from. This is an alpha, under the Apache License 2.0.
+**All benchmark Sources and legal texts are synthetic.** The Dutch and EU Sources in `fixtures/` were invented for it, and are labelled so in the files and in every result. [PROVENANCE.md](PROVENANCE.md) says where each file comes from. This is an alpha, under the Apache License 2.0.
 
 ## Quickstart
 
@@ -104,6 +104,6 @@ Other limits of this alpha:
 - [Write a case pack](docs/pack.md), also for private packages.
 - [Run the cases on another implementation](docs/adapter.md).
 - `scripts/check.sh` is what CI runs, the history scan included. The scan is a heuristic gate: it matches patterns line by line, so a leak split across lines passes.
-- `scripts/build-fixtures.sh` rebuilds the synthetic packages with system tools. `scripts/build-packs.sh <checkable>` rebuilds the packs and needs an engine as its argument, since the packs hold hashes of the engine's answers. Only the engine at `728f1f8` gives the committed hashes.
+- `scripts/build-fixtures.sh` rebuilds the synthetic packages with system tools. `scripts/build-packs.sh <checkable>` rebuilds the packs and needs an engine as its argument, since the packs hold hashes of the engine's answers. The committed hashes were generated with the engine at `728f1f8`.
 
 The tests marked `ignored` need the engine: `CHECKABLE_ENGINE=<checkable> cargo test -- --include-ignored`.
