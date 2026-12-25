@@ -30,8 +30,6 @@ The recording holds the answers of the Checkable Law engine at commit `728f1f8` 
 
 To test an implementation live, give the runner its command line with `--engine <checkable>` and say which commit it is with `--tool-commit <sha> --tool-on-origin yes|no`. An implementation with another command line gets an adapter: [docs/adapter.md](docs/adapter.md) sets out the protocol.
 
-A subcommand `check benchmark run` and a GitHub Action that run this same runner are being written. Neither is released yet.
-
 | Exit code | Meaning |
 |---|---|
 | 0 | Nothing failed but known issues, at least one check held, nothing is missing, and the base holds |
@@ -81,10 +79,10 @@ To retire or change a case, change the base in the same pull request, where a re
 
 The synthetic suite ends in `known_failures`. Two cases fail, each with the one code a pack names as known. They still count as failed, and any other failure exits 1:
 
-| Code | Known as | What fails |
-|---|---|---|
-| `eu_answered_as_nl` | LAW-109 | A package that mixes jurisdictions answers EU text with a Dutch jurisdiction label. It should refuse the package at install |
-| `nl_lost_from_store` | LAW-112 | A second install into one store replaces the first Source, so the Dutch Source stops answering |
+| Code | What fails |
+|---|---|
+| `eu_answered_as_nl` | A package that mixes jurisdictions answers EU text with a Dutch jurisdiction label. It should refuse the package at install |
+| `nl_lost_from_store` | A second install into one store replaces the first Source, so the Dutch Source stops answering |
 
 The codes name a direction. `nl_answered_as_eu` or `eu_lost_from_store` isn't known, and fails the run.
 
@@ -99,13 +97,13 @@ Other limits of this alpha:
 - **A recording tests the runner, not the engine.** The engine the recording comes from isn't public.
 - **A base must be complete.** A base with missing checks is refused, since it can't show what it already lost.
 - **Linux on x86_64 only.** macOS and other systems aren't tested, and the result names the system it ran on.
-- **No timings.** The runner measures no speed, and there's no nightly or release-repeat run yet.
+- **No timings.** The runner measures no speed.
 
 ## More
 
 - [Write a case pack](docs/pack.md), also for private packages.
 - [Run the cases on another implementation](docs/adapter.md).
-- `scripts/check.sh` is what CI runs, the history scan included. The scan is a heuristic gate: it matches patterns line by line, so a leak split across lines passes.
+- `scripts/check.sh` is what CI runs, the history scan included. [What is left out](PROVENANCE.md#what-is-left-out) says what the scan looks for and what it misses.
 - `scripts/build-fixtures.sh` rebuilds the synthetic packages with system tools. `scripts/build-packs.sh <checkable>` rebuilds the packs and needs an engine as its argument, since the packs hold hashes of the engine's answers. The committed hashes were generated with the engine at `728f1f8`.
 
 The tests marked `ignored` need the engine: `CHECKABLE_ENGINE=<checkable> cargo test -- --include-ignored`.
