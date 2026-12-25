@@ -61,14 +61,14 @@ fn an_optional_field_of_another_type_or_length_is_refused() {
             )
         }
     };
-    let known = "[{\"id\": \"LAW-1\", \"code\": \"refused\"}]";
+    let known = "[{\"id\": \"known-1\", \"code\": \"refused\"}]";
     assert!(load("issues-kept", issues(known.into())).is_ok());
     for (name, value) in [
         ("issues-object", format!("{{\"law\": \"{long}\"}}")),
         ("issues-text", format!("\"{long}\"")),
         ("issues-null", "null".into()),
-        ("issues-long", known.replace("LAW-1", &long)),
-        ("issues-markdown", known.replace("LAW-1", "[a](b)")),
+        ("issues-long", known.replace("known-1", &long)),
+        ("issues-markdown", known.replace("known-1", "[a](b)")),
     ] {
         assert!(load(name, issues(value)).is_err(), "{name}");
     }

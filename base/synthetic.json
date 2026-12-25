@@ -1391,7 +1391,7 @@
       "code": "eu_answered_as_nl",
       "id": "synthetic-cross/mixed-package/jurisdictions-kept-apart",
       "kind": "mixed_jurisdiction",
-      "known_issue": "LAW-109",
+      "known_issue": "mixed-package-mislabel",
       "layer": "engine_retrieval",
       "observed": "32099R9901 found as nl",
       "outcome": "failed",
@@ -1405,7 +1405,7 @@
       "code": "nl_lost_from_store",
       "id": "synthetic-cross/mixed-store/jurisdictions-kept-apart",
       "kind": "mixed_jurisdiction",
-      "known_issue": "LAW-112",
+      "known_issue": "mixed-store-loss",
       "layer": "engine_retrieval",
       "observed": "nl",
       "outcome": "failed",
@@ -1548,7 +1548,7 @@
   },
   "missing": [],
   "notice": "SYNTHETIC: every Source in this run was invented. It says nothing about real law.",
-  "outcomes_sha256": "88471d40b42e2bea6948625f93bcaabc6174e04a9a4730ea9aecfda42cbb444f",
+  "outcomes_sha256": "3d4b059e3f954f046bbc269b2647bea9d053ef1e25037c513f6a8119c6ef7d36",
   "sources": {
     "eu": {
       "jurisdiction": "eu",
@@ -1592,7 +1592,7 @@
       },
       {
         "name": "synthetic-cross",
-        "sha256": "ebe6f025e45a244f707d9b6e8e2bfef45e071e8a236fd355f1c09f8131e33aa9",
+        "sha256": "737635bd9cfa9ed063d4eb8fdf5d1ecdbf019200313330ade5d8c1b6ee44c8ed",
         "synthetic": true,
         "version": "0.1.0"
       }

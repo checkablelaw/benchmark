@@ -99,7 +99,7 @@
       ],
       "known_issues": [
         {
-          "id": "LAW-109",
+          "id": "mixed-package-mislabel",
           "code": "eu_answered_as_nl"
         }
       ]
@@ -147,7 +147,7 @@
       ],
       "known_issues": [
         {
-          "id": "LAW-112",
+          "id": "mixed-store-loss",
           "code": "nl_lost_from_store"
         }
       ]

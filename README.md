@@ -79,10 +79,10 @@ To retire or change a case, change the base in the same pull request, where a re
 
 The synthetic suite ends in `known_failures`. Two cases fail, each with the one code a pack names as known. They still count as failed, and any other failure exits 1:
 
-| Code | What fails |
-|---|---|
-| `eu_answered_as_nl` | A package that mixes jurisdictions answers EU text with a Dutch jurisdiction label. It should refuse the package at install |
-| `nl_lost_from_store` | A second install into one store replaces the first Source, so the Dutch Source stops answering |
+| Code | Known as | What fails |
+|---|---|---|
+| `eu_answered_as_nl` | `mixed-package-mislabel` | A package that mixes jurisdictions answers EU text with a Dutch jurisdiction label. It should refuse the package at install |
+| `nl_lost_from_store` | `mixed-store-loss` | A second install into one store replaces the first Source, so the Dutch Source stops answering |
 
 The codes name a direction. `nl_answered_as_eu` or `eu_lost_from_store` isn't known, and fails the run.
 

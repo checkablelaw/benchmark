@@ -40,8 +40,8 @@ fn the_recorded_engine_gives_each_case_its_outcome() {
     assert!(run.missing.is_empty(), "{:?}", run.missing);
     assert_eq!(run.conclusion(), "known_failures");
     for (case, issue, code) in [
-        ("mixed-package", "LAW-109", "eu_answered_as_nl"),
-        ("mixed-store", "LAW-112", "nl_lost_from_store"),
+        ("mixed-package", "mixed-package-mislabel", "eu_answered_as_nl"),
+        ("mixed-store", "mixed-store-loss", "nl_lost_from_store"),
     ] {
         let mixed = row(&run, &format!("synthetic-cross/{case}/jurisdictions-kept-apart"));
         assert_eq!(mixed.known_issue.as_deref(), Some(issue), "{case}");
@@ -49,7 +49,7 @@ fn the_recorded_engine_gives_each_case_its_outcome() {
     }
 }
 
-/// The five cases of LAW-91, in the pattern the engine shows on a real package.
+/// Five citation cases, in the pattern the engine shows on a real package.
 #[test]
 fn a_citation_keeps_text_article_and_version_apart() {
     let run = run::run(&suite(), &recorded(), &[]).unwrap();
@@ -244,7 +244,7 @@ fn the_check_on_withdrawn_editions_is_optional_and_counts() {
     assert_eq!(outcome(&run, &format!("{OLD_HASH}/verdict")), "failed");
 }
 
-/// What the released check 0.1.0 did in LAW-91: it checks bytes, so a relabelled article passes.
+/// What the released check 0.1.0 does: it checks bytes, so a relabelled article passes.
 #[test]
 fn a_checker_that_reads_bytes_only_fails_the_relabelled_article() {
     let run = run_changed(|call, reply| match call.operation {
@@ -398,7 +398,7 @@ fn a_rehashed_copy_must_get_the_digest_of_its_own_source_json() {
 
 const MIXED_STORE: &str = "synthetic-cross/mixed-store/jurisdictions-kept-apart";
 
-/// LAW-112 is a store that says it no longer has a work. No answer at all isn't that.
+/// The known loss is a store that says it no longer has a work. No answer at all isn't that.
 #[test]
 fn only_a_real_answer_can_be_a_known_failure() {
     let no_outcome = |outcome: Option<&'static str>| {
@@ -573,7 +573,7 @@ fn run_labelled(labels: [Option<&'static str>; 2], first: impl Fn(&Call) -> Repl
     })
 }
 
-/// LAW-109 is EU law labelled as Dutch, and no other fault in the labels.
+/// The known mislabel is EU law labelled as Dutch, and no other fault in the labels.
 #[test]
 fn only_a_wrong_jurisdiction_label_is_the_known_mislabel() {
     let own = suite().sources["eu"]
@@ -585,7 +585,7 @@ fn only_a_wrong_jurisdiction_label_is_the_known_mislabel() {
     assert_ne!(own, "nl");
     let known = run_labelled([Some("nl"), Some("nl")], not_in_package);
     let known = row(&known, MIXED_PACKAGE);
-    assert_eq!(known.known_issue.as_deref(), Some("LAW-109"));
+    assert_eq!(known.known_issue.as_deref(), Some("mixed-package-mislabel"));
     assert_eq!(known.observed.as_deref(), Some("32099R9901 found as nl"));
     for (labels, code) in [
         ([Some("eu"), Some("en")], "another_answer"),
@@ -616,7 +616,7 @@ fn a_mislabel_on_another_passage_is_not_the_known_one() {
     assert_mixed_package_fails(&run, "another_answer");
 }
 
-/// LAW-109 is EU law answered as Dutch. Dutch law answered as EU law is another fault.
+/// The known mislabel is EU law answered as Dutch. Dutch law answered as EU law is another fault.
 #[test]
 fn the_known_mislabel_covers_one_direction() {
     let run = run_mixed_package(|call, own| {
@@ -657,8 +657,8 @@ fn a_broken_lookup_is_not_covered_by_the_known_mislabel() {
     assert_mixed_package_fails(&run, "answered_instead_of_refused");
 }
 
-/// LAW-112 is a second install that drops the first Source. A store that drops the second one has
-/// another fault.
+/// The known loss is a second install that drops the first Source. A store that drops the second one
+/// has another fault.
 #[test]
 fn the_known_loss_covers_the_first_source_only() {
     let run = run_changed(|call, reply| match call.request {
